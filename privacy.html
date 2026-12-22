@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Kerbside Race Timer</title>
+  <meta name="description" content="Privacy Policy for Kerbside Race Timer (Android &amp; Wear OS app, package com.vigneshnarendran.racetimer)." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface: #14161a;
+      --border: #2a2d33;
+      --text: #f5f7fa;
+      --muted: #9aa1ab;
+      --yellow: #ffc81f;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--yellow); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 12, 14, 0.92);
+    }
+    .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; font-size: 16px; letter-spacing: 0.04em; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    main { padding: 40px 0 64px; }
+    h1 { font-size: 32px; margin: 0 0 8px; font-weight: 900; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    h2 { font-size: 20px; margin: 32px 0 10px; font-weight: 700; color: var(--text); }
+    p, li { color: #d1d5db; font-size: 15px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--yellow);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 20px 0 28px;
+    }
+    .summary p { margin: 0; }
+    code { background: #1c1f25; padding: 2px 6px; border-radius: 5px; font-size: 13px; color: #f5f7fa; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="./" class="brand">
+          <img src="assets/icon.png" alt="Kerbside icon" />
+          <span>KERBSIDE</span>
+        </a>
+        <a href="./" style="font-size: 14px; color: var(--muted);">← Back to Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>Privacy Policy</h1>
+      <div class="meta">
+        <strong>App:</strong> Kerbside Race Timer (Android &amp; Wear OS) ·
+        <strong>Package:</strong> <code>com.vigneshnarendran.racetimer</code><br />
+        <strong>Developer:</strong> Vignesh Narendran ·
+        <strong>Last updated:</strong> 22 December 2026
+      </div>
+
+      <div class="summary">
+        <p>
+          <strong>Short version:</strong> Kerbside has <strong>no developer servers, no user accounts, no ads, and no analytics</strong>.
+          We do not collect, sell, or share your personal data. Your lap recordings and telemetry stay on your own devices —
+          and, only if you turn on backup, inside a private folder in your own Google Drive.
+        </p>
+      </div>
+
+      <h2>1. Data the App Handles</h2>
+      <ul>
+        <li>
+          <strong>GPS &amp; Telemetry Data (from your external logger):</strong>
+          Kerbside connects over Bluetooth Low Energy (BLE) to your RaceBox Mini / Mini S GPS logger and records raw
+          telemetry packets (timestamp, latitude, longitude, speed, heading, altitude, satellite count, fix quality,
+          accelerometer, gyroscope, and logger battery level). This data is stored locally on your watch and/or phone
+          to calculate lap times, deltas, sectors, maps, graphs, and VBO/CSV exports.
+        </li>
+        <li>
+          <strong>Bluetooth &amp; Nearby Devices Permissions:</strong>
+          On Android 12+, Kerbside requests <code>BLUETOOTH_SCAN</code> (with <code>neverForLocation</code>) and
+          <code>BLUETOOTH_CONNECT</code> solely to discover and connect to your RaceBox logger. On Android 10–11,
+          Android requires location permissions for BLE scanning; the app does not use them for background tracking.
+        </li>
+        <li>
+          <strong>Wear OS Data Layer:</strong>
+          Live dashboard data, track definitions, reference laps, settings, and finished session files are transferred
+          between your paired Wear OS watch and Android phone using Google's Wear OS Data Layer (and, if you opt into
+          "Send over Wi-Fi / LTE", through Google's encrypted Wear relay).
+        </li>
+        <li>
+          <strong>Session Exports:</strong>
+          Converted <code>.vbo</code> and <code>.csv</code> files are written to your phone's
+          <code>Downloads/Kerbside</code> folder so you can open them in other apps such as RaceChrono.
+        </li>
+      </ul>
+
+      <h2>2. Optional Google Drive Backup &amp; Restore</h2>
+      <p>
+        If you enable Google Drive backup (Pro / Data Pack / trial), Kerbside uses Google's official OAuth sign-in with the
+        restricted <code>https://www.googleapis.com/auth/drive.file</code> scope.
+      </p>
+      <ul>
+        <li>The app can <strong>only</strong> see and manage files it creates inside its own <code>Kerbside</code> folder — it cannot read any other files in your Google Drive.</li>
+        <li>Files are uploaded directly from your phone to Google Drive. They never pass through any server operated by the developer.</li>
+        <li>You can turn off backup at any time inside the app, delete backed-up sessions from the app or Drive, or revoke access at
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a>.</li>
+      </ul>
+
+      <h2>3. OpenStreetMap Track Maps &amp; Search</h2>
+      <p>
+        When you open the Track Editor or tap "Search OpenStreetMap near me", your phone requests map tiles from
+        <code>tile.openstreetmap.org</code> or track geometries from an OpenStreetMap Overpass API server
+        (<code>maps.mail.ru</code>). Those requests naturally transmit the requested area coordinates and your device's IP
+        address to those services according to their respective privacy policies.
+      </p>
+
+      <h2>4. In-App Purchases (Google Play Billing)</h2>
+      <p>
+        Optional one-time purchases (Pro, Analysis Pack, Data Pack, and Tip me) are processed entirely by Google Play.
+        Kerbside does not receive or store your payment card or billing address. Purchase verification is performed
+        locally on your device using Google Play's license key.
+      </p>
+
+      <h2>5. No Tracking, Ads, or Third-Party Analytics</h2>
+      <ul>
+        <li>No advertising SDKs or ad identifiers.</li>
+        <li>No third-party analytics, telemetry, or profiling SDKs.</li>
+        <li>No account registration required.</li>
+        <li>We do not sell, rent, or trade your data.</li>
+      </ul>
+
+      <h2>6. Data Retention &amp; Deletion</h2>
+      <p>
+        Because Kerbside does not store data on our servers, you have full control over your data:
+      </p>
+      <ul>
+        <li>Delete individual or multiple sessions inside the app (optionally removing the Google Drive copy as well).</li>
+        <li>Delete exported files from <code>Downloads/Kerbside</code> using your file manager.</li>
+        <li>Clear app data or uninstall the app to remove all locally stored sessions, tracks, and preferences.</li>
+        <li>Delete the <code>Kerbside</code> folder in your Google Drive to erase all cloud backups.</li>
+      </ul>
+
+      <h2>7. Children's Privacy</h2>
+      <p>
+        Kerbside Race Timer is designed for adult motorsport and track-day drivers and is not directed at children under 13.
+        We do not knowingly collect personal information from children.
+      </p>
+
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        If we change how the app handles data, we will update this page and change the "Last updated" date above.
+      </p>
+
+      <h2>9. Contact</h2>
+      <p>
+        If you have any questions about this Privacy Policy or your data, contact:<br />
+        <strong>Vignesh Narendran</strong><br />
+        Email: <a href="mailto:vikidj@live.com">vikidj@live.com</a><br />
+        Website: <a href="https://vigneshnarendran.com">vigneshnarendran.com</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Vignesh Narendran · Kerbside Race Timer · Not affiliated with or endorsed by RaceBox or RaceChrono.
+    </div>
+  </footer>
+</body>
+</html>
