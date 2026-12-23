@@ -1,0 +1,52 @@
+# Kerbside Race Timer
+
+> Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, and exports VBO and CSV.
+
+Made by Vignesh Narendran (https://vigneshnarendran.com). Independent app, not affiliated with or endorsed by RaceBox or RaceChrono.
+
+## Pages
+
+- [Home](https://kerbside.vigneshnarendran.com/): features, demo video, free vs Pro, questions and answers
+- [Privacy policy](https://kerbside.vigneshnarendran.com/privacy.html): what the app does with data
+
+## Questions and answers
+
+### What is Kerbside Race Timer?
+
+Kerbside Race Timer is a lap timer and telemetry app for Wear OS watches and Android phones. It connects over Bluetooth to a RaceBox Mini or Mini S GPS logger, records its 25 Hz data, and shows lap times, sectors and live delta while you drive.
+
+### Do I need my phone in the car?
+
+No. The watch connects straight to the RaceBox and records by itself. Sessions go to your phone when it is back in range.
+
+### Can I use Kerbside without a smartwatch?
+
+Yes. The Android phone app can record the RaceBox directly and show the live dashboard. Keep the phone in the car, for example in a mount.
+
+### Which GPS loggers does Kerbside work with?
+
+RaceBox Mini and RaceBox Mini S. Other Bluetooth GPS loggers are not supported, and Kerbside does not use the watch's or phone's own GPS for lap timing.
+
+### Which watches and phones are supported?
+
+Watches with Wear OS 3 or newer, and phones with Android 10 or newer. There is no iPhone or Apple Watch version.
+
+### Can I open Kerbside sessions in RaceChrono?
+
+Kerbside exports VBO, a format RaceChrono can import, and CSV for spreadsheets and other tools. Exports are saved in the phone's Downloads/Kerbside folder. Free exports are 8 Hz; full 25 Hz exports are part of the Data Pack and Pro.
+
+### What happens if the RaceBox disconnects during a session?
+
+The watch vibrates and shows NOT RECORDING within a few seconds, and keeps trying to reconnect. Tap the screen or press a button to silence it. Recording carries on by itself when the RaceBox is back.
+
+### How does Kerbside know where the start/finish line is?
+
+Use a saved or built-in track, press MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs.
+
+### Is Kerbside free?
+
+Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. Maps, graphs, lap comparison, 25 Hz exports and Google Drive backup are one-time purchases. There are no subscriptions and no ads, and all Pro features can be tried free for 7 days.
+
+### Where is my data stored?
+
+On your own watch and phone. Kerbside has no accounts, analytics or developer servers. If you turn on backup, sessions go to your own Google Drive.

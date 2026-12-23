@@ -3,9 +3,184 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kerbside Race Timer — 25 Hz Lap Timer for Wear OS &amp; Android</title>
-  <meta name="description" content="Watch-first 25 Hz lap timer and telemetry app for RaceBox Mini and Mini S. Standalone Wear OS recording, live delta dashboard, lap analysis, and VBO/CSV export." />
-  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <title>Kerbside Race Timer: Wear OS Lap Timer for RaceBox Mini</title>
+  <meta name="description" content="Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, and exports VBO and CSV." />
+  <link rel="canonical" href="https://kerbside.vigneshnarendran.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" />
+  <meta name="author" content="Vignesh Narendran" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kerbside Race Timer" />
+  <meta property="og:title" content="Kerbside Race Timer: Wear OS lap timer for RaceBox Mini" />
+  <meta property="og:description" content="Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, and exports VBO and CSV." />
+  <meta property="og:url" content="https://kerbside.vigneshnarendran.com/" />
+  <meta property="og:image" content="https://kerbside.vigneshnarendran.com/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kerbside, 25 Hz lap timer for Wear OS and Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/assets/icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://kerbside.vigneshnarendran.com/#website",
+   "url": "https://kerbside.vigneshnarendran.com/",
+   "name": "Kerbside Race Timer",
+   "alternateName": "Kerbside",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://kerbside.vigneshnarendran.com/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://kerbside.vigneshnarendran.com/#author",
+   "name": "Vignesh Narendran",
+   "url": "https://vigneshnarendran.com"
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://kerbside.vigneshnarendran.com/#app",
+   "name": "Kerbside Race Timer",
+   "alternateName": "Kerbside",
+   "url": "https://kerbside.vigneshnarendran.com/",
+   "description": "Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, and exports VBO and CSV.",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "Android 10 or later, Wear OS 3 or later",
+   "image": "https://kerbside.vigneshnarendran.com/assets/icon.png",
+   "author": {
+    "@id": "https://kerbside.vigneshnarendran.com/#author"
+   },
+   "screenshot": [
+    "https://kerbside.vigneshnarendran.com/assets/watch-live-delta.webp",
+    "https://kerbside.vigneshnarendran.com/assets/watch-new-best-lap.webp",
+    "https://kerbside.vigneshnarendran.com/assets/phone-live-dashboard.webp",
+    "https://kerbside.vigneshnarendran.com/assets/phone-lap-times.webp"
+   ],
+   "featureList": [
+    "25 Hz recording from RaceBox Mini and Mini S over Bluetooth",
+    "Standalone recording on a Wear OS watch",
+    "Live delta, predicted lap and sectors",
+    "Vibration alarm when recording stops",
+    "Lap comparison, track maps and telemetry graphs",
+    "VBO and CSV export"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free, with optional one-time purchases"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://kerbside.vigneshnarendran.com/#demo",
+   "name": "Kerbside Race Timer demo: RaceBox Mini lap timing on a Wear OS watch and phone",
+   "description": "A 60-second demo of the Kerbside Race Timer lap timing app: pairing a RaceBox Mini with a Wear OS watch, live lap times on watch and phone, reconnecting after a dropout, and reviewing laps. Real app screens with simulated data.",
+   "thumbnailUrl": [
+    "https://kerbside.vigneshnarendran.com/assets/kerbside-demo-poster.jpg"
+   ],
+   "uploadDate": "2026-12-23T00:00:00+00:00",
+   "duration": "PT1M",
+   "contentUrl": "https://kerbside.vigneshnarendran.com/assets/kerbside-demo.mp4",
+   "transcript": "Kerbside Race Timer records a RaceBox Mini GPS logger over Bluetooth, on a watch or a phone. The driver taps START on the watch. It finds the RaceBox, pairs with it and begins recording 25 times a second. A notification stays visible while it records. On track, the watch shows live delta, predicted lap and speed, and the phone shows the same dashboard. A new best lap turns purple. If the connection drops, the watch vibrates and shows NOT RECORDING. One tap silences it. It reconnects by itself and recording carries on. Holding the button stops and saves the session, which is then sent to the phone. Without a watch, the phone can record the RaceBox itself. Afterwards, sessions, lap times and graphs are ready to compare on the phone.",
+   "about": {
+    "@id": "https://kerbside.vigneshnarendran.com/#app"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://kerbside.vigneshnarendran.com/#faq-data",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Kerbside Race Timer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kerbside Race Timer is a lap timer and telemetry app for Wear OS watches and Android phones. It connects over Bluetooth to a RaceBox Mini or Mini S GPS logger, records its 25 Hz data, and shows lap times, sectors and live delta while you drive."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need my phone in the car?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The watch connects straight to the RaceBox and records by itself. Sessions go to your phone when it is back in range."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use Kerbside without a smartwatch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Android phone app can record the RaceBox directly and show the live dashboard. Keep the phone in the car, for example in a mount."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which GPS loggers does Kerbside work with?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "RaceBox Mini and RaceBox Mini S. Other Bluetooth GPS loggers are not supported, and Kerbside does not use the watch's or phone's own GPS for lap timing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which watches and phones are supported?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Watches with Wear OS 3 or newer, and phones with Android 10 or newer. There is no iPhone or Apple Watch version."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I open Kerbside sessions in RaceChrono?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kerbside exports VBO, a format RaceChrono can import, and CSV for spreadsheets and other tools. Exports are saved in the phone's Downloads/Kerbside folder. Free exports are 8 Hz; full 25 Hz exports are part of the Data Pack and Pro."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens if the RaceBox disconnects during a session?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The watch vibrates and shows NOT RECORDING within a few seconds, and keeps trying to reconnect. Tap the screen or press a button to silence it. Recording carries on by itself when the RaceBox is back."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does Kerbside know where the start/finish line is?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use a saved or built-in track, press MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Kerbside free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. Maps, graphs, lap comparison, 25 Hz exports and Google Drive backup are one-time purchases. There are no subscriptions and no ads, and all Pro features can be tried free for 7 days."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is my data stored?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On your own watch and phone. Kerbside has no accounts, analytics or developer servers. If you turn on backup, sessions go to your own Google Drive."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
   <style>
     :root {
       --bg: #0b0c0e;
@@ -102,6 +277,7 @@
     .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .hero-banner {
       width: 100%;
+      height: auto;
       max-width: 960px;
       border-radius: 18px;
       border: 1px solid var(--border);
@@ -154,6 +330,28 @@
       font-size: 14px;
       color: var(--muted);
     }
+    .demo { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: 14px; border: 1px solid var(--border); background: #000; }
+    .note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+    .steps { margin: 0; padding-left: 22px; }
+    .steps li { margin-bottom: 10px; }
+    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: center; }
+    .shots figure { margin: 0; text-align: center; }
+    .shots img { width: 100%; height: auto; display: block; margin: 0 auto; }
+    .shots .phone { border-radius: 18px; border: 1px solid var(--border); max-width: 220px; }
+    figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 700; }
+    summary h3 { display: inline; font-size: 16px; margin: 0; }
+    details p, details li { color: var(--muted); font-size: 15px; }
+    section[id], #features { scroll-margin-top: 64px; }
+    :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+    @media (max-width: 720px) {
+      .shots { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 14px; font-size: 13px; }
+    }
+    @media (max-width: 480px) { .nav-links .wide { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 32px 0 48px;
@@ -169,12 +367,14 @@
     <div class="container">
       <nav>
         <a href="./" class="brand">
-          <img src="assets/icon.png" alt="Kerbside icon" />
+          <img src="assets/icon.png" alt="" width="32" height="32" />
           <span>KERBSIDE</span>
         </a>
         <div class="nav-links">
-          <a href="#features">Features</a>
-          <a href="#pricing">Free vs Pro</a>
+          <a href="#demo">Demo</a>
+          <a href="#features" class="wide">Features</a>
+          <a href="#pricing" class="wide">Free vs Pro</a>
+          <a href="#faq">FAQ</a>
           <a href="privacy.html">Privacy</a>
         </div>
       </nav>
@@ -185,18 +385,69 @@
     <div class="hero">
       <div class="container">
         <div class="badge">Wear OS 3+ &amp; Android 10+</div>
-        <h1>25 Hz lap timing &amp; telemetry right from your watch.</h1>
+        <h1>Lap timer for RaceBox Mini, right on your watch.</h1>
         <p>
-          Record your RaceBox Mini or Mini S straight from your Wear OS watch — no phone needed in the car.
-          See live delta, sectors, and predicted laps, then analyse every lap afterwards and export VBO for RaceChrono.
+          Kerbside Race Timer is a lap timing app for Wear OS watches and Android phones. It records a RaceBox Mini
+          or Mini S at 25 Hz with no phone needed in the car, shows live delta, sectors and predicted laps, and
+          exports VBO and CSV.
         </p>
         <div class="cta-row">
-          <a href="#features" class="btn btn-primary">Explore Features</a>
-          <a href="privacy.html" class="btn btn-secondary">Privacy Policy</a>
+          <a href="#demo" class="btn btn-primary">Watch the demo</a>
+          <a href="#features" class="btn btn-secondary">Explore features</a>
         </div>
-        <img class="hero-banner" src="assets/feature-graphic.png" alt="Kerbside Race Timer feature graphic" />
+        <img class="hero-banner" src="assets/feature-graphic.webp" width="1024" height="500" fetchpriority="high" alt="Kerbside: 25 Hz lap timer for Wear OS and Android" />
       </div>
     </div>
+
+    <section id="demo">
+      <div class="container">
+        <h2>See it work with a RaceBox Mini</h2>
+        <p class="section-sub">One minute: pair, record, drive, lose the connection and get it back, then review your laps.</p>
+        <video class="demo" controls playsinline preload="none" width="1920" height="1080" poster="assets/kerbside-demo-poster.jpg" aria-describedby="demo-note">
+          <source src="assets/kerbside-demo.mp4" type="video/mp4" />
+          <a href="assets/kerbside-demo.mp4">Download the demo video (MP4)</a>
+        </video>
+        <p class="note" id="demo-note">Real app screens with simulated RaceBox data. No sound.</p>
+        <details style="margin-top: 16px;">
+          <summary>Read the video as text</summary>
+          <ul>
+            <li><strong>0:00</strong> Kerbside Race Timer records a RaceBox Mini GPS logger over Bluetooth, on a watch or a phone.</li>
+            <li><strong>0:05</strong> The driver taps START on the watch. It finds the RaceBox, pairs with it and begins recording 25 times a second. A notification stays visible while it records.</li>
+            <li><strong>0:17</strong> On track, the watch shows live delta, predicted lap and speed, and the phone shows the same dashboard. A new best lap turns purple.</li>
+            <li><strong>0:30</strong> If the connection drops, the watch vibrates and shows NOT RECORDING. One tap silences it. It reconnects by itself and recording carries on.</li>
+            <li><strong>0:40</strong> Holding the button stops and saves the session, which is then sent to the phone.</li>
+            <li><strong>0:47</strong> Without a watch, the phone can record the RaceBox itself.</li>
+            <li><strong>0:55</strong> Afterwards, sessions, lap times and graphs are ready to compare on the phone.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="container">
+        <h2>How it works</h2>
+        <p class="section-sub">What you need: a RaceBox Mini or Mini S, plus a Wear OS 3+ watch or an Android 10+ phone.</p>
+        <ol class="steps">
+          <li><strong>Turn on the RaceBox and tap START.</strong> The watch pairs with it over Bluetooth, and a vibration confirms that data is being recorded.</li>
+          <li><strong>Drive.</strong> Laps are timed from your saved track, from one press of MARK S/F, or from an automatic line.</li>
+          <li><strong>Hold to stop.</strong> The session is saved and sent to your phone when it is in range.</li>
+          <li><strong>Review.</strong> Compare laps and sectors on the phone, or export VBO and CSV to other tools.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <h2>On the watch and on the phone</h2>
+        <p class="section-sub">Big numbers and timing colours you can read at a glance. Screens show sample data.</p>
+        <div class="shots">
+          <figure><img src="assets/watch-live-delta.webp" width="480" height="480" loading="lazy" alt="Watch dashboard: 0.34 seconds ahead, predicted lap 1:22.66, 142 km/h" /><figcaption>Live delta and predicted lap</figcaption></figure>
+          <figure><img src="assets/watch-new-best-lap.webp" width="480" height="480" loading="lazy" alt="Watch showing a new best lap of 1:22.21 in purple" /><figcaption>New best lap</figcaption></figure>
+          <figure><img class="phone" src="assets/phone-live-dashboard.webp" width="540" height="1202" loading="lazy" alt="Phone dashboard with delta, predicted lap, speed, last, best and ideal lap, and sectors" /><figcaption>Phone dashboard</figcaption></figure>
+          <figure><img class="phone" src="assets/phone-lap-times.webp" width="540" height="1202" loading="lazy" alt="Phone lap table with five laps, three sector times each and top speed" /><figcaption>Laps and sectors</figcaption></figure>
+        </div>
+      </div>
+    </section>
 
     <section id="features">
       <div class="container">
@@ -281,6 +532,53 @@
         <p style="color: var(--muted); font-size: 13px; margin-top: 14px;">
           Includes a one-time 7-day free trial of all Pro features inside the app.
         </p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2>Questions and answers</h2>
+        <p class="section-sub">About lap timing with Kerbside, a RaceBox Mini and a Wear OS watch.</p>
+        <details open>
+          <summary><h3>What is Kerbside Race Timer?</h3></summary>
+          <p>Kerbside Race Timer is a lap timer and telemetry app for Wear OS watches and Android phones. It connects over Bluetooth to a RaceBox Mini or Mini S GPS logger, records its 25 Hz data, and shows lap times, sectors and live delta while you drive.</p>
+        </details>
+        <details>
+          <summary><h3>Do I need my phone in the car?</h3></summary>
+          <p>No. The watch connects straight to the RaceBox and records by itself. Sessions go to your phone when it is back in range.</p>
+        </details>
+        <details>
+          <summary><h3>Can I use Kerbside without a smartwatch?</h3></summary>
+          <p>Yes. The Android phone app can record the RaceBox directly and show the live dashboard. Keep the phone in the car, for example in a mount.</p>
+        </details>
+        <details>
+          <summary><h3>Which GPS loggers does Kerbside work with?</h3></summary>
+          <p>RaceBox Mini and RaceBox Mini S. Other Bluetooth GPS loggers are not supported, and Kerbside does not use the watch's or phone's own GPS for lap timing.</p>
+        </details>
+        <details>
+          <summary><h3>Which watches and phones are supported?</h3></summary>
+          <p>Watches with Wear OS 3 or newer, and phones with Android 10 or newer. There is no iPhone or Apple Watch version.</p>
+        </details>
+        <details>
+          <summary><h3>Can I open Kerbside sessions in RaceChrono?</h3></summary>
+          <p>Kerbside exports VBO, a format RaceChrono can import, and CSV for spreadsheets and other tools. Exports are saved in the phone's Downloads/Kerbside folder. Free exports are 8 Hz; full 25 Hz exports are part of the Data Pack and Pro.</p>
+        </details>
+        <details>
+          <summary><h3>What happens if the RaceBox disconnects during a session?</h3></summary>
+          <p>The watch vibrates and shows NOT RECORDING within a few seconds, and keeps trying to reconnect. Tap the screen or press a button to silence it. Recording carries on by itself when the RaceBox is back.</p>
+        </details>
+        <details>
+          <summary><h3>How does Kerbside know where the start/finish line is?</h3></summary>
+          <p>Use a saved or built-in track, press MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs.</p>
+        </details>
+        <details>
+          <summary><h3>Is Kerbside free?</h3></summary>
+          <p>Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. Maps, graphs, lap comparison, 25 Hz exports and Google Drive backup are one-time purchases. There are no subscriptions and no ads, and all Pro features can be tried free for 7 days.</p>
+        </details>
+        <details>
+          <summary><h3>Where is my data stored?</h3></summary>
+          <p>On your own watch and phone. Kerbside has no accounts, analytics or developer servers. If you turn on backup, sessions go to your own Google Drive.</p>
+        </details>
       </div>
     </section>
 

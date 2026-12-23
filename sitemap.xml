@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://kerbside.vigneshnarendran.com/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://kerbside.vigneshnarendran.com/assets/kerbside-demo-poster.jpg</video:thumbnail_loc>
+      <video:title>Kerbside Race Timer demo: RaceBox Mini lap timing on a Wear OS watch and phone</video:title>
+      <video:description>A 60-second demo of the Kerbside Race Timer lap timing app: pairing a RaceBox Mini with a Wear OS watch, live lap times on watch and phone, reconnecting after a dropout, and reviewing laps. Real app screens with simulated data.</video:description>
+      <video:content_loc>https://kerbside.vigneshnarendran.com/assets/kerbside-demo.mp4</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2026-12-23</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kerbside.vigneshnarendran.com/privacy.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+</urlset>

@@ -1,0 +1,6 @@
+# Everyone is welcome, AI search and assistants included
+# (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and others).
+User-agent: *
+Allow: /
+
+Sitemap: https://kerbside.vigneshnarendran.com/sitemap.xml
