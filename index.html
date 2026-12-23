@@ -353,8 +353,40 @@
     .trial strong { color: var(--text); }
     .demo { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: 14px; border: 1px solid var(--border); background: #000; }
     .note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
-    .steps { margin: 0; padding-left: 22px; }
-    .steps li { margin-bottom: 10px; }
+    .lap { max-width: 960px; margin: 0 auto; }
+    .lap-stage { display: grid; grid-template-columns: 1.65fr 1fr; align-items: center; gap: 24px; padding: 20px 32px; border: 1px solid var(--border); border-radius: 18px; background: radial-gradient(circle at 80% 50%, #1b1e24, #0f1114 70%); overflow: hidden; }
+    .lap svg { width: 100%; height: auto; display: block; }
+    .lap text { font-variant-numeric: tabular-nums; }
+    .hero .lap .note { font-size: 13px; margin: 8px auto 0; }
+    .sec { fill: none; stroke: var(--muted); stroke-width: 5; stroke-dasharray: 0 300; }
+    .box rect { fill: #1c1f25; } .box text { fill: #9aa1ab; }
+    .lap-btn { margin-top: 14px; background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 14px; cursor: pointer; }
+    .lap-btn:hover { color: var(--text); }
+    .flow { list-style: none; counter-reset: n; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .flow li { counter-increment: n; color: var(--muted); font-size: 15px; position: relative; }
+    .flow li::after { content: counter(n); position: absolute; top: 18px; right: 20px; font-size: 30px; line-height: 1; font-weight: 900; color: #3a3e46; }
+    .flow strong { display: block; color: var(--text); font-size: 17px; margin: 12px 0 4px; }
+    .step { width: 64px; height: 64px; display: block; fill: none; stroke: var(--yellow); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .step .fill, .step .dotcar { fill: var(--red); stroke: none; }
+    .step .blink { fill: #3c8cff; stroke: none; }
+    .step .hold { stroke: var(--red); }
+    .step .b4 { stroke: var(--purple); }
+    .dotcar { offset-path: path("M12 46C12 20 28 30 32 22S52 10 52 26 40 40 34 46s-22 10-22 0Z"); offset-distance: 30%; }
+    /* Movement only while on screen, and never for people who ask for less of it. */
+    @media (prefers-reduced-motion: no-preference) {
+      .in .wave { animation: wave 1.8s 3 both; } .in .w2 { animation-delay: .2s; } .in .w3 { animation-delay: .4s; }
+      .in .dotcar { animation: go 2.4s 2 linear; }
+      .in .hold { animation: hold 1.6s 2 ease-out both; }
+      .in .bar { transform-origin: 0 48px; animation: grow .7s ease-out both; } .in .b2 { animation-delay: .12s; } .in .b3 { animation-delay: .24s; } .in .b4 { animation-delay: .36s; }
+      .js .reveal { opacity: 0; transform: translateY(16px); }
+      .js .reveal.in { opacity: 1; transform: none; transition: opacity .5s ease-out, transform .5s ease-out; transition-delay: var(--d, 0s); }
+      .btn-primary { transition: transform .12s ease, box-shadow .2s ease; } .btn-primary:hover { box-shadow: 0 6px 24px rgba(255, 200, 31, .3); }
+      .card { transition: border-color .2s ease; } .card:hover { border-color: #444952; }
+    }
+    @keyframes wave { 0% { opacity: .15; } 35% { opacity: 1; } 100% { opacity: 1; } }
+    @keyframes go { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+    @keyframes hold { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 100 0; } }
+    @keyframes grow { from { transform: scaleY(0); } }
     .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: center; }
     .shots figure { margin: 0; text-align: center; }
     .shots img { width: 100%; height: auto; display: block; margin: 0 auto; }
@@ -367,6 +399,8 @@
     section[id], #features { scroll-margin-top: 64px; }
     :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
     @media (max-width: 720px) {
+      .lap-stage { grid-template-columns: 1fr; padding: 16px; gap: 8px; }
+      .lap-watch { max-width: 220px; margin: 0 auto; }
       .shots { grid-template-columns: repeat(2, 1fr); }
       .nav-links { gap: 16px; }
       .nav-links a, .footer-links a { padding: 12px 0; }
@@ -428,7 +462,29 @@
           <a href="#demo" class="btn btn-primary">Watch the demo</a>
           <a href="#features" class="btn btn-secondary">Explore features</a>
         </div>
-        <img class="hero-banner" src="assets/feature-graphic.webp" width="1024" height="500" fetchpriority="high" alt="Kerbside: 25 Hz lap timer for Wear OS and Android" />
+        <div class="lap" id="lap">
+          <div class="lap-stage" role="img" aria-label="Animation: a car laps a circuit while a watch shows the running lap time, delta and sectors">
+            <svg class="lap-track" viewBox="40 40 560 290" aria-hidden="true">
+              <path d="M90.0 210.0C77.5 180.0 82.5 143.3 95.0 120.0C107.5 96.7 137.5 77.0 165.0 70.0C192.5 63.0 234.5 68.0 260.0 78.0C285.5 88.0 296.3 121.7 318.0 130.0C339.7 138.3 369.7 137.7 390.0 128.0C410.3 118.3 418.3 80.3 440.0 72.0C461.7 63.7 501.3 65.0 520.0 78.0C538.7 91.0 553.7 127.3 552.0 150.0C550.3 172.7 532.0 202.0 510.0 214.0C488.0 226.0 445.0 214.0 420.0 222.0C395.0 230.0 381.7 249.0 360.0 262.0C338.3 275.0 321.7 293.7 290.0 300.0C258.3 306.3 203.3 315.0 170.0 300.0C136.7 285.0 102.5 240.0 90.0 210.0Z" fill="none" stroke="#2a2d33" stroke-width="22" stroke-linejoin="round" />
+              <path d="M90.0 210.0C77.5 180.0 82.5 143.3 95.0 120.0C107.5 96.7 137.5 77.0 165.0 70.0C192.5 63.0 234.5 68.0 260.0 78.0C285.5 88.0 296.3 121.7 318.0 130.0C339.7 138.3 369.7 137.7 390.0 128.0C410.3 118.3 418.3 80.3 440.0 72.0C461.7 63.7 501.3 65.0 520.0 78.0C538.7 91.0 553.7 127.3 552.0 150.0C550.3 172.7 532.0 202.0 510.0 214.0C488.0 226.0 445.0 214.0 420.0 222.0C395.0 230.0 381.7 249.0 360.0 262.0C338.3 275.0 321.7 293.7 290.0 300.0C258.3 306.3 203.3 315.0 170.0 300.0C136.7 285.0 102.5 240.0 90.0 210.0Z" fill="none" stroke="#14161a" stroke-width="16" stroke-linejoin="round" />
+              <path class="sec" pathLength="300" d="M90.0 210.0C77.5 180.0 82.5 143.3 95.0 120.0C107.5 96.7 137.5 77.0 165.0 70.0C192.5 63.0 234.5 68.0 260.0 78.0C285.5 88.0 296.3 121.7 318.0 130.0C339.7 138.3 369.7 137.7 390.0 128.0C410.3 118.3 418.3 80.3 440.0 72.0C461.7 63.7 501.3 65.0 520.0 78.0C538.7 91.0 553.7 127.3 552.0 150.0C550.3 172.7 532.0 202.0 510.0 214.0C488.0 226.0 445.0 214.0 420.0 222.0C395.0 230.0 381.7 249.0 360.0 262.0C338.3 275.0 321.7 293.7 290.0 300.0C258.3 306.3 203.3 315.0 170.0 300.0C136.7 285.0 102.5 240.0 90.0 210.0Z" /><path class="sec" pathLength="300" d="M90.0 210.0C77.5 180.0 82.5 143.3 95.0 120.0C107.5 96.7 137.5 77.0 165.0 70.0C192.5 63.0 234.5 68.0 260.0 78.0C285.5 88.0 296.3 121.7 318.0 130.0C339.7 138.3 369.7 137.7 390.0 128.0C410.3 118.3 418.3 80.3 440.0 72.0C461.7 63.7 501.3 65.0 520.0 78.0C538.7 91.0 553.7 127.3 552.0 150.0C550.3 172.7 532.0 202.0 510.0 214.0C488.0 226.0 445.0 214.0 420.0 222.0C395.0 230.0 381.7 249.0 360.0 262.0C338.3 275.0 321.7 293.7 290.0 300.0C258.3 306.3 203.3 315.0 170.0 300.0C136.7 285.0 102.5 240.0 90.0 210.0Z" /><path class="sec" pathLength="300" d="M90.0 210.0C77.5 180.0 82.5 143.3 95.0 120.0C107.5 96.7 137.5 77.0 165.0 70.0C192.5 63.0 234.5 68.0 260.0 78.0C285.5 88.0 296.3 121.7 318.0 130.0C339.7 138.3 369.7 137.7 390.0 128.0C410.3 118.3 418.3 80.3 440.0 72.0C461.7 63.7 501.3 65.0 520.0 78.0C538.7 91.0 553.7 127.3 552.0 150.0C550.3 172.7 532.0 202.0 510.0 214.0C488.0 226.0 445.0 214.0 420.0 222.0C395.0 230.0 381.7 249.0 360.0 262.0C338.3 275.0 321.7 293.7 290.0 300.0C258.3 306.3 203.3 315.0 170.0 300.0C136.7 285.0 102.5 240.0 90.0 210.0Z" />
+              <line x1="74" y1="210" x2="106" y2="210" stroke="#f5f7fa" stroke-width="5" stroke-dasharray="5 4" />
+              <circle id="car-glow" r="15" fill="#ffc81f" opacity="0.22" /><circle id="car" r="7.5" fill="#ffc81f" stroke="#0b0c0e" stroke-width="2" />
+            </svg>
+            <svg class="lap-watch" viewBox="0 0 300 300" aria-hidden="true">
+              <rect x="92" y="-20" width="116" height="340" rx="26" fill="#1c1f25" /><circle cx="150" cy="150" r="148" fill="#2f3339" /><circle cx="150" cy="150" r="140" fill="#08090a" />
+              <g stroke="#4a4f58" stroke-width="2"><line x1="150.0" y1="18.0" x2="150.0" y2="34.0" /><line x1="163.8" y1="18.7" x2="162.8" y2="28.7" /><line x1="177.4" y1="20.9" x2="175.4" y2="30.7" /><line x1="190.8" y1="24.5" x2="187.7" y2="34.0" /><line x1="203.7" y1="29.4" x2="199.6" y2="38.5" /><line x1="216.0" y1="35.7" x2="208.0" y2="49.5" /><line x1="227.6" y1="43.2" x2="221.7" y2="51.3" /><line x1="238.3" y1="51.9" x2="231.6" y2="59.3" /><line x1="248.1" y1="61.7" x2="240.7" y2="68.4" /><line x1="256.8" y1="72.4" x2="248.7" y2="78.3" /><line x1="264.3" y1="84.0" x2="250.5" y2="92.0" /><line x1="270.6" y1="96.3" x2="261.5" y2="100.4" /><line x1="275.5" y1="109.2" x2="266.0" y2="112.3" /><line x1="279.1" y1="122.6" x2="269.3" y2="124.6" /><line x1="281.3" y1="136.2" x2="271.3" y2="137.2" /><line x1="282.0" y1="150.0" x2="266.0" y2="150.0" /><line x1="281.3" y1="163.8" x2="271.3" y2="162.8" /><line x1="279.1" y1="177.4" x2="269.3" y2="175.4" /><line x1="275.5" y1="190.8" x2="266.0" y2="187.7" /><line x1="270.6" y1="203.7" x2="261.5" y2="199.6" /><line x1="264.3" y1="216.0" x2="250.5" y2="208.0" /><line x1="256.8" y1="227.6" x2="248.7" y2="221.7" /><line x1="248.1" y1="238.3" x2="240.7" y2="231.6" /><line x1="238.3" y1="248.1" x2="231.6" y2="240.7" /><line x1="227.6" y1="256.8" x2="221.7" y2="248.7" /><line x1="216.0" y1="264.3" x2="208.0" y2="250.5" /><line x1="203.7" y1="270.6" x2="199.6" y2="261.5" /><line x1="190.8" y1="275.5" x2="187.7" y2="266.0" /><line x1="177.4" y1="279.1" x2="175.4" y2="269.3" /><line x1="163.8" y1="281.3" x2="162.8" y2="271.3" /><line x1="150.0" y1="282.0" x2="150.0" y2="266.0" /><line x1="136.2" y1="281.3" x2="137.2" y2="271.3" /><line x1="122.6" y1="279.1" x2="124.6" y2="269.3" /><line x1="109.2" y1="275.5" x2="112.3" y2="266.0" /><line x1="96.3" y1="270.6" x2="100.4" y2="261.5" /><line x1="84.0" y1="264.3" x2="92.0" y2="250.5" /><line x1="72.4" y1="256.8" x2="78.3" y2="248.7" /><line x1="61.7" y1="248.1" x2="68.4" y2="240.7" /><line x1="51.9" y1="238.3" x2="59.3" y2="231.6" /><line x1="43.2" y1="227.6" x2="51.3" y2="221.7" /><line x1="35.7" y1="216.0" x2="49.5" y2="208.0" /><line x1="29.4" y1="203.7" x2="38.5" y2="199.6" /><line x1="24.5" y1="190.8" x2="34.0" y2="187.7" /><line x1="20.9" y1="177.4" x2="30.7" y2="175.4" /><line x1="18.7" y1="163.8" x2="28.7" y2="162.8" /><line x1="18.0" y1="150.0" x2="34.0" y2="150.0" /><line x1="18.7" y1="136.2" x2="28.7" y2="137.2" /><line x1="20.9" y1="122.6" x2="30.7" y2="124.6" /><line x1="24.5" y1="109.2" x2="34.0" y2="112.3" /><line x1="29.4" y1="96.3" x2="38.5" y2="100.4" /><line x1="35.7" y1="84.0" x2="49.5" y2="92.0" /><line x1="43.2" y1="72.4" x2="51.3" y2="78.3" /><line x1="51.9" y1="61.7" x2="59.3" y2="68.4" /><line x1="61.7" y1="51.9" x2="68.4" y2="59.3" /><line x1="72.4" y1="43.2" x2="78.3" y2="51.3" /><line x1="84.0" y1="35.7" x2="92.0" y2="49.5" /><line x1="96.3" y1="29.4" x2="100.4" y2="38.5" /><line x1="109.2" y1="24.5" x2="112.3" y2="34.0" /><line x1="122.6" y1="20.9" x2="124.6" y2="30.7" /><line x1="136.2" y1="18.7" x2="137.2" y2="28.7" /></g>
+              <circle id="ring" cx="150" cy="150" r="137" fill="none" stroke="#22c55e" stroke-width="6" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 150 150)" />
+              <g font-weight="700" font-size="13" text-anchor="middle"><g class="box"><rect x="72" y="62" width="46" height="24" rx="7" /><text x="95" y="79">S1</text></g><g class="box"><rect x="127" y="62" width="46" height="24" rx="7" /><text x="150" y="79">S2</text></g><g class="box"><rect x="182" y="62" width="46" height="24" rx="7" /><text x="205" y="79">S3</text></g></g>
+              <text id="l-delta" x="150" y="128" text-anchor="middle" font-size="34" font-weight="800" fill="#22c55e">&minus;0.34</text>
+              <text id="l-label" x="150" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#9aa1ab">LAP TIME</text>
+              <text id="l-time" x="150" y="194" text-anchor="middle" font-size="46" font-weight="800" fill="#f5f7fa">0:41.20</text>
+              <text id="l-speed" x="150" y="230" text-anchor="middle" font-size="24" font-weight="800" fill="#ffc81f">142 km/h</text>
+            </svg>
+          </div>
+          <button class="lap-btn" id="lap-btn" type="button" hidden>Pause animation</button>
+          <p class="note">Illustration with made-up lap data.</p>
+        </div>
       </div>
     </div>
 
@@ -460,11 +516,11 @@
       <div class="container">
         <h2>How it works</h2>
         <p class="section-sub">What you need: a RaceBox Mini or Mini S, plus a Wear OS 3+ watch or an Android 10+ phone.</p>
-        <ol class="steps">
-          <li><strong>Turn on the RaceBox and tap START.</strong> The watch pairs with it over Bluetooth, and a vibration confirms that data is being recorded.</li>
-          <li><strong>Drive.</strong> Laps are timed from your saved track, from one press of MARK S/F, or from an automatic line.</li>
-          <li><strong>Hold to stop.</strong> The session is saved and sent to your phone when it is in range.</li>
-          <li><strong>Review.</strong> Compare laps and sectors on the phone, or export VBO and CSV to other tools.</li>
+        <ol class="flow">
+          <li class="card"><svg class="step" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="24" width="24" height="18" rx="4" /><circle class="blink" cx="20" cy="30" r="2" /><path class="wave" d="M37 28a7 7 0 0 1 0 10" /><path class="wave w2" d="M42 24a13 13 0 0 1 0 18" /><path class="wave w3" d="M47 20a19 19 0 0 1 0 26" /></svg><strong>Turn on the RaceBox and tap START.</strong> The watch pairs with it over Bluetooth, and a vibration confirms that data is being recorded.</li>
+          <li class="card"><svg class="step" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 46C12 20 28 30 32 22S52 10 52 26 40 40 34 46s-22 10-22 0Z" /><circle class="dotcar" r="3.5" /></svg><strong>Drive.</strong> Laps are timed from your saved track, from one press of MARK S/F, or from an automatic line.</li>
+          <li class="card"><svg class="step" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" opacity="0.35" /><circle class="hold" cx="32" cy="32" r="20" pathLength="100" transform="rotate(-90 32 32)" /><rect class="fill" x="25" y="25" width="14" height="14" rx="3" /></svg><strong>Hold to stop.</strong> The session is saved and sent to your phone when it is in range.</li>
+          <li class="card"><svg class="step" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 52h44" opacity="0.35" /><path class="bar" d="M18 48V34" /><path class="bar b2" d="M28 48V22" /><path class="bar b3" d="M38 48V28" /><path class="bar b4" d="M48 48V14" /></svg><strong>Review.</strong> Compare laps and sectors on the phone, or export VBO and CSV to other tools.</li>
         </ol>
       </div>
     </section>
@@ -722,5 +778,56 @@
       </div>
     </div>
   </footer>
+  <script>
+  (function () {
+    var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
+    var $ = function (id) { return document.getElementById(id); };
+    // Sections ease in the first time they are seen.
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('#features .card, .flow li, .shots figure, .picks .card').forEach(function (el) {
+        el.classList.add('reveal');
+        el.style.setProperty('--d', Array.prototype.indexOf.call(el.parentNode.children, el) % 4 * 0.07 + 's');
+        io.observe(el);
+      });
+      root.classList.add('js');
+    }
+    // The lap: 14 s on screen stands for a 1:22 lap.
+    var LAP = 14000, HOLD = 2200, REAL = 82.21, COL = ['#b44cff', '#22c55e', '#b44cff'];
+    var secs = document.querySelectorAll('.sec'), boxes = document.querySelectorAll('.box'), path = secs[0], len = path.getTotalLength();
+    var car = $('car'), glow = $('car-glow'), ring = $('ring'), time = $('l-time'), delta = $('l-delta'), speed = $('l-speed'), label = $('l-label');
+    var at = 5200, last = 0, raf = 0, paused = still.matches, visible = true, btn = $('lap-btn');
+    function set(el, t) { if (el.textContent !== t) el.textContent = t; }
+    function clock(x) { var m = Math.floor(x / 60), r = (x - m * 60).toFixed(2); return m + ':' + (r < 10 ? '0' : '') + r; }
+    function draw() {
+      var done = at >= LAP, p = Math.min(at / LAP, 1), q = path.getPointAtLength(len * p % len);
+      [car, glow].forEach(function (c) { c.setAttribute('cx', q.x); c.setAttribute('cy', q.y); });
+      for (var i = 0; i < 3; i++) {
+        var f = Math.max(0, Math.min(1, p * 3 - i)), full = f >= 1;
+        secs[i].style.strokeDasharray = f ? '0 ' + i * 100 + ' ' + f * 100 + ' 300' : '0 300';
+        secs[i].style.stroke = full ? COL[i] : '#ffc81f';
+        boxes[i].firstChild.style.fill = full ? COL[i] : '#1c1f25';
+        boxes[i].firstChild.style.stroke = f > 0 && !full ? '#ffc81f' : 'none';
+        boxes[i].lastChild.style.fill = full ? '#0b0c0e' : '#9aa1ab';
+      }
+      var c = done ? '#b44cff' : '#22c55e';
+      ring.setAttribute('stroke', c); ring.setAttribute('stroke-dasharray', p * 100 + ' 100');
+      delta.setAttribute('fill', c); time.setAttribute('fill', done ? c : '#f5f7fa');
+      set(delta, done ? 'BEST' : '\u2212' + (0.12 + 0.67 * p + 0.05 * Math.sin(p * 20)).toFixed(2));
+      set(label, done ? 'NEW BEST LAP' : 'LAP TIME'); set(time, clock(REAL * p));
+      set(speed, Math.round(118 + 34 * Math.sin(p * 25 + 1)) + ' km/h');
+    }
+    function tick(now) { raf = 0; if (last) at = (at + Math.min(now - last, 100)) % (LAP + HOLD); last = now; draw(); run(); }
+    function run() { if (!paused && visible && !document.hidden) { if (!raf) raf = requestAnimationFrame(tick); } else last = 0; }
+    function show() { btn.textContent = paused ? 'Play animation' : 'Pause animation'; }
+    btn.hidden = false; show(); draw(); run();
+    btn.addEventListener('click', function () { paused = !paused; last = 0; show(); run(); });
+    document.addEventListener('visibilitychange', function () { last = 0; run(); });
+    if (still.addEventListener) still.addEventListener('change', function () { if (still.matches) { paused = true; show(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; last = 0; run(); }).observe($('lap'));
+  })();
+  </script>
 </body>
 </html>
