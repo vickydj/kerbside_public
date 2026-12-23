@@ -45,7 +45,7 @@ Use a saved or built-in track, press MARK S/F as you cross the line, or let Kerb
 
 ### Is Kerbside free?
 
-Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. Maps, graphs, lap comparison, 25 Hz exports and Google Drive backup are one-time purchases. There are no subscriptions and no ads, and all Pro features can be tried free for 7 days.
+Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. 25 Hz exports and Google Drive backup are a one-time purchase. Maps, graphs and lap comparison are still in progress and free for everyone for now; they will become the Analysis Pack. There are no subscriptions and no ads, and all Pro features can be tried free for 7 days.
 
 ### Where is my data stored?
 

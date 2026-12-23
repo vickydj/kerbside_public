@@ -165,7 +165,7 @@
      "name": "Is Kerbside free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. Maps, graphs, lap comparison, 25 Hz exports and Google Drive backup are one-time purchases. There are no subscriptions and no ads, and all Pro features can be tried free for 7 days."
+      "text": "Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. 25 Hz exports and Google Drive backup are a one-time purchase. Maps, graphs and lap comparison are still in progress and free for everyone for now; they will become the Analysis Pack. There are no subscriptions and no ads, and all Pro features can be tried free for 7 days."
      }
     },
     {
@@ -346,6 +346,9 @@
     .ic { width: 24px; height: 24px; display: inline-block; vertical-align: middle; }
     .ic.yes { color: var(--green); }
     .ic.no { color: #7d838d; }
+    .wip { display: inline-block; background: rgba(255, 200, 31, 0.14); color: var(--yellow); border-radius: 999px; padding: 2px 8px; font-size: 11px; line-height: 1.4; font-weight: 700; white-space: nowrap; vertical-align: middle; }
+    .plans thead .wip { display: table; margin: 4px auto 0; }
+    .wip-note { color: var(--yellow); font-weight: 600; margin-left: 6px; }
     .pick-title { font-size: 20px; margin: 32px 0 14px; }
     .picks { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     .card.pro { border-color: rgba(255, 200, 31, 0.5); }
@@ -376,6 +379,8 @@
       .plans tbody th { font-size: 14px; }
       .plans .val { font-size: 13px; }
       .plans .pack { display: none; }
+      .plans thead .wip { font-size: 10px; padding: 2px 5px; }
+      .wip-note { display: block; margin: 0; }
     }
     @media (max-width: 480px) { .nav-links .wide, .plans tbody th small { display: none; } }
     @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
@@ -526,7 +531,7 @@
               <tr>
                 <th scope="col">Feature</th>
                 <th scope="col">Free</th>
-                <th scope="col">Analysis<span class="pack"> Pack</span></th>
+                <th scope="col">Analysis<span class="pack"> Pack</span><span class="wip">In progress</span></th>
                 <th scope="col">Data<span class="pack"> Pack</span></th>
                 <th scope="col" class="pro">Pro</th>
               </tr>
@@ -563,33 +568,33 @@
               </tr>
             </tbody>
             <tbody>
-              <tr class="group"><th scope="rowgroup" colspan="5">Finding time</th></tr>
+              <tr class="group"><th scope="rowgroup" colspan="5">Finding time <span class="wip-note">In progress: free for everyone for now</span></th></tr>
               <tr>
                 <th scope="row">Coloured track map</th>
-                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
-                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
               </tr>
               <tr>
                 <th scope="row">Graphs of every channel<small>Speed, delta, g-force and more</small></th>
-                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
-                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
               </tr>
               <tr>
                 <th scope="row">Compare laps</th>
-                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
-                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
               </tr>
               <tr>
                 <th scope="row">Grip (G-G) diagram</th>
-                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
-                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
               </tr>
             </tbody>
@@ -639,9 +644,9 @@
         <h3 class="pick-title">Which one is for me?</h3>
         <div class="grid picks">
           <div class="card"><h3>Free</h3><p>You want lap times, sectors and live delta.</p></div>
-          <div class="card"><h3>Analysis Pack</h3><p>You want to see where you gain and lose time.</p></div>
+          <div class="card"><h3>Analysis Pack <span class="wip">In progress</span></h3><p>Not on sale yet. Maps, graphs and lap compare are free while I finish it.</p></div>
           <div class="card"><h3>Data Pack</h3><p>You analyse in other tools, or want a backup.</p></div>
-          <div class="card pro"><h3>Pro</h3><p>You want both packs, plus what comes later.</p></div>
+          <div class="card pro"><h3>Pro</h3><p>You want the Data Pack, plus the Analysis Pack and everything else added later.</p></div>
         </div>
         <p class="trial"><strong>Not sure?</strong> Try everything free for 7 days, inside the app.</p>
       </div>
@@ -685,7 +690,7 @@
         </details>
         <details>
           <summary><h3>Is Kerbside free?</h3></summary>
-          <p>Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. Maps, graphs, lap comparison, 25 Hz exports and Google Drive backup are one-time purchases. There are no subscriptions and no ads, and all Pro features can be tried free for 7 days.</p>
+          <p>Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. 25 Hz exports and Google Drive backup are a one-time purchase. Maps, graphs and lap comparison are still in progress and free for everyone for now; they will become the Analysis Pack. There are no subscriptions and no ads, and all Pro features can be tried free for 7 days.</p>
         </details>
         <details>
           <summary><h3>Where is my data stored?</h3></summary>
