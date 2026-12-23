@@ -287,7 +287,7 @@
     }
 
     section { padding: 48px 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 28px; margin: 0 0 10px; font-weight: 800; letter-spacing: -0.01em; }
+    h2 { line-height: 1.2; font-size: 28px; margin: 0 0 10px; font-weight: 800; letter-spacing: -0.01em; }
     .section-sub { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .card {
@@ -297,7 +297,7 @@
       padding: 20px;
     }
     .card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
     .dot {
       display: inline-block;
       width: 10px;
@@ -319,8 +319,6 @@
     th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
     th { background: var(--surface-2); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     tr:last-child td { border-bottom: none; }
-    .pill-yes { color: var(--green); font-weight: 700; }
-    .pill-pro { color: var(--purple); font-weight: 700; }
     .callout {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -330,6 +328,29 @@
       font-size: 14px;
       color: var(--muted);
     }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--yellow); color: #0b0c0e; padding: 10px 16px; border-radius: 8px; font-weight: 700; z-index: 20; }
+    .skip:focus { left: 16px; }
+    .plans th, .plans td { padding: 11px 12px; }
+    .plans thead th, .plans td { text-align: center; }
+    .plans thead th { font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--text); }
+    .plans thead th:first-child { text-align: left; }
+    .plans thead th:not(:first-child) { width: 15%; }
+    .plans tbody th { background: none; text-transform: none; letter-spacing: 0; color: var(--text); font-size: 15px; font-weight: 500; }
+    .plans tbody th small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+    .plans tbody .group th { background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 700; padding: 8px 12px; }
+    .plans tbody:not(:last-child) tr:last-child > * { border-bottom: 1px solid var(--border); }
+    .plans .val { font-weight: 700; white-space: nowrap; }
+    .plans tr:not(.group) > :last-child { background: rgba(255, 200, 31, 0.07); }
+    .plans thead th.pro { color: var(--yellow); }
+    .ic { width: 24px; height: 24px; display: inline-block; vertical-align: middle; }
+    .ic.yes { color: var(--green); }
+    .ic.no { color: #7d838d; }
+    .pick-title { font-size: 20px; margin: 32px 0 14px; }
+    .picks { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .card.pro { border-color: rgba(255, 200, 31, 0.5); }
+    .trial { color: var(--muted); font-size: 15px; margin: 18px 0 0; }
+    .trial strong { color: var(--text); }
     .demo { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: 14px; border: 1px solid var(--border); background: #000; }
     .note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
     .steps { margin: 0; padding-left: 22px; }
@@ -347,9 +368,16 @@
     :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
     @media (max-width: 720px) {
       .shots { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { gap: 14px; font-size: 13px; }
+      .nav-links { gap: 16px; }
+      .nav-links a, .footer-links a { padding: 12px 0; }
+      .plans th, .plans td { padding: 10px 5px; }
+      .plans tbody th, .plans tbody .group th, .plans thead th:first-child { padding-left: 12px; }
+      .plans thead th { font-size: 12px; }
+      .plans tbody th { font-size: 14px; }
+      .plans .val { font-size: 13px; }
+      .plans .pack { display: none; }
     }
-    @media (max-width: 480px) { .nav-links .wide { display: none; } }
+    @media (max-width: 480px) { .nav-links .wide, .plans tbody th small { display: none; } }
     @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 
     footer {
@@ -359,10 +387,15 @@
       color: var(--muted);
     }
     .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
-    .footer-links { display: flex; gap: 20px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <symbol id="i-yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor" opacity="0.16" /><path pathLength="1" d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-no" viewBox="0 0 24 24"><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></symbol>
+  </svg>
   <header>
     <div class="container">
       <nav>
@@ -373,15 +406,15 @@
         <div class="nav-links">
           <a href="#demo">Demo</a>
           <a href="#features" class="wide">Features</a>
-          <a href="#pricing" class="wide">Free vs Pro</a>
+          <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
-          <a href="privacy.html">Privacy</a>
+          <a href="privacy.html" class="wide">Privacy</a>
         </div>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <div class="hero">
       <div class="container">
         <div class="badge">Wear OS 3+ &amp; Android 10+</div>
@@ -452,11 +485,11 @@
     <section id="features">
       <div class="container">
         <h2>Built for real track days</h2>
-        <p class="section-sub">Fast to start with gloves on, reliable through long endurance sessions, and built so your raw data never gets lost.</p>
+        <p class="section-sub">Fast to start with gloves on, reliable through long endurance sessions, and built to keep your raw data safe.</p>
         <div class="grid">
           <div class="card">
             <h3><span class="dot" style="background: var(--yellow);"></span>Watch-first recording</h3>
-            <p>Connects directly to your RaceBox Mini / Mini S over BLE at 25 Hz. Leave the phone in the pits — sessions sync automatically when you're back in range.</p>
+            <p>Connects directly to your RaceBox Mini / Mini S over Bluetooth, 25 times a second. Leave the phone in the pits: sessions sync when you're back in range.</p>
           </div>
           <div class="card">
             <h3><span class="dot" style="background: var(--green);"></span>Live delta &amp; sectors</h3>
@@ -464,11 +497,11 @@
           </div>
           <div class="card">
             <h3><span class="dot" style="background: var(--red);"></span>Feel it, don't look</h3>
-            <p>Distinct vibrations confirm recording is live. If data stops mid-session, a repeating alarm alerts you immediately — tap or press a button to silence and keep driving.</p>
+            <p>Distinct vibrations confirm recording is live. If data stops mid-session, a repeating alarm tells you within seconds. Tap or press a button to silence it and keep driving.</p>
           </div>
           <div class="card">
             <h3><span class="dot" style="background: var(--purple);"></span>Lap analysis &amp; maps</h3>
-            <p>Speed-coloured track maps, multi-channel telemetry graphs (speed, delta, g-force, yaw, gyro), lap comparison, and a G-G friction circle on your phone.</p>
+            <p>See where you gain and lose time: speed-coloured track maps, graphs of speed, delta and g-force, side-by-side laps, and a grip (G-G) diagram.</p>
           </div>
           <div class="card">
             <h3><span class="dot" style="background: var(--yellow);"></span>Track editor &amp; library</h3>
@@ -485,53 +518,132 @@
     <section id="pricing">
       <div class="container">
         <h2>Free vs Pro</h2>
-        <p class="section-sub">Your watch always records the full 25 Hz raw session. One-time purchases — no subscriptions, no ads.</p>
+        <p class="section-sub">Pay once, keep it. No subscriptions and no ads. Your watch always records the full 25 Hz session, so an upgrade works on your older sessions too.</p>
         <div class="table-wrap">
-          <table>
+          <table class="plans">
+            <caption class="sr">What is included in Free, the Analysis Pack, the Data Pack and Pro</caption>
             <thead>
               <tr>
-                <th>Feature</th>
-                <th>Free</th>
-                <th>Analysis Pack</th>
-                <th>Data Pack</th>
-                <th>Pro (All)</th>
+                <th scope="col">Feature</th>
+                <th scope="col">Free</th>
+                <th scope="col">Analysis<span class="pack"> Pack</span></th>
+                <th scope="col">Data<span class="pack"> Pack</span></th>
+                <th scope="col" class="pro">Pro</th>
               </tr>
             </thead>
             <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">At the track</th></tr>
               <tr>
-                <td>Watch &amp; phone live lap timing, delta, sectors &amp; alarm</td>
-                <td class="pill-yes">Included</td>
-                <td class="pill-yes">Included</td>
-                <td class="pill-yes">Included</td>
-                <td class="pill-yes">Included</td>
+                <th scope="row">Live lap timing<small>Watch and phone</small></th>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
               </tr>
               <tr>
-                <td>Lap table, track editor, track library &amp; 8 Hz VBO/CSV export</td>
-                <td class="pill-yes">Included</td>
-                <td class="pill-yes">Included</td>
-                <td class="pill-yes">Included</td>
-                <td class="pill-yes">Included</td>
+                <th scope="row">Delta, predicted lap and sectors</th>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
               </tr>
               <tr>
-                <td>Coloured track map, all-channel graphs, lap compare &amp; G-G diagram</td>
-                <td>—</td>
-                <td class="pill-pro">Unlocked</td>
-                <td>—</td>
-                <td class="pill-pro">Unlocked</td>
+                <th scope="row">Not-recording alarm</th>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
               </tr>
               <tr>
-                <td>Full 25 Hz VBO/CSV exports (28 channels), raw <code>.rbw</code> share &amp; Google Drive backup</td>
-                <td>—</td>
-                <td>—</td>
-                <td class="pill-pro">Unlocked</td>
-                <td class="pill-pro">Unlocked</td>
+                <th scope="row">Lap table, track editor and library</th>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">Finding time</th></tr>
+              <tr>
+                <th scope="row">Coloured track map</th>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Graphs of every channel<small>Speed, delta, g-force and more</small></th>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Compare laps</th>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Grip (G-G) diagram</th>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">Your data</th></tr>
+              <tr>
+                <th scope="row">VBO and CSV export<small>For RaceChrono and other tools</small></th>
+                <td class="val">8 Hz</td>
+                <td class="val">8 Hz</td>
+                <td class="val">25 Hz</td>
+                <td class="val">25 Hz</td>
+              </tr>
+              <tr>
+                <th scope="row">All 28 channels in CSV</th>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Share raw sessions<small>.rbw files</small></th>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Google Drive backup and restore</th>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="5">Later</th></tr>
+              <tr>
+                <th scope="row">Features added in future</th>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p style="color: var(--muted); font-size: 13px; margin-top: 14px;">
-          Includes a one-time 7-day free trial of all Pro features inside the app.
-        </p>
+        <h3 class="pick-title">Which one is for me?</h3>
+        <div class="grid picks">
+          <div class="card"><h3>Free</h3><p>You want lap times, sectors and live delta.</p></div>
+          <div class="card"><h3>Analysis Pack</h3><p>You want to see where you gain and lose time.</p></div>
+          <div class="card"><h3>Data Pack</h3><p>You analyse in other tools, or want a backup.</p></div>
+          <div class="card pro"><h3>Pro</h3><p>You want both packs, plus what comes later.</p></div>
+        </div>
+        <p class="trial"><strong>Not sure?</strong> Try everything free for 7 days, inside the app.</p>
       </div>
     </section>
 
@@ -579,6 +691,7 @@
           <summary><h3>Where is my data stored?</h3></summary>
           <p>On your own watch and phone. Kerbside has no accounts, analytics or developer servers. If you turn on backup, sessions go to your own Google Drive.</p>
         </details>
+        <p class="trial">Something else? <a href="mailto:vikidj@live.com?subject=Kerbside%20question">Email me</a>.</p>
       </div>
     </section>
 
@@ -586,7 +699,7 @@
       <div class="container">
         <div class="callout">
           <strong style="color: var(--text);">Private by design.</strong>
-          Kerbside has no accounts, no analytics, no ads, and no developer servers. All recordings stay on your devices —
+          Kerbside has no accounts, no analytics, no ads, and no developer servers. All recordings stay on your devices,
           unless you explicitly connect your own Google Drive to back them up.
           Read the full <a href="privacy.html">Privacy Policy</a>.
         </div>
@@ -603,7 +716,8 @@
         </div>
         <div class="footer-links">
           <a href="privacy.html">Privacy Policy</a>
-          <a href="mailto:vikidj@live.com">Support</a>
+          <a href="mailto:vikidj@live.com?subject=Kerbside%20support">Email support</a>
+          <a href="#main">Back to top</a>
         </div>
       </div>
     </div>
