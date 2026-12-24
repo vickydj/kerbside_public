@@ -400,6 +400,7 @@
       .in .v-pin { animation-delay: calc(var(--d, 0s) + 1.1s); } .in .v-pin.v2 { animation-delay: calc(var(--d, 0s) + 1.4s); }
       .in .v-buzz { animation: buzz .5s calc(var(--d, 0s) + .5s) 3; transform-box: fill-box; transform-origin: center; }
       .in .v-line { stroke-dasharray: 1; animation: trace 1.6s calc(var(--d, 0s) + .4s) ease-in-out both; } .in .v-line.v2 { animation-delay: calc(var(--d, 0s) + .8s); }
+      .in .v-press { animation: press 1.8s calc(var(--d, 0s) + .2s) ease-out both; }
       .in .v-file { animation: drop .6s calc(var(--d, 0s) + .4s) cubic-bezier(.3, 1.4, .5, 1) both; } .in .v-file.v2 { animation-delay: calc(var(--d, 0s) + .6s); }
       /* Free vs Pro: rows arrive in turn and the ticks are drawn. */
       .js tr.reveal .ic.yes { stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -415,6 +416,7 @@
     @keyframes pop { from { opacity: 0; transform: scale(.5); } }
     @keyframes buzz { 20%, 60% { transform: rotate(-5deg); } 40%, 80% { transform: rotate(5deg); } }
     @keyframes trace { from { stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes press { from { opacity: 0; transform: translate(50px, 30px); } 25%, 90% { opacity: 1; transform: translate(-3px, -2px); } }
     @keyframes drop { from { opacity: 0; transform: translateY(-26px); } }
     @keyframes grow { from { transform: scaleY(0); } }
     .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: center; }
