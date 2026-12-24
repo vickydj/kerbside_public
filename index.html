@@ -114,6 +114,14 @@
     },
     {
      "@type": "Question",
+     "name": "Can I use it with racing gloves?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, the watch app is designed for it. Recording starts when you open the app, the buttons are large, and stopping or marking the line needs a hold, so a brushed glove won't do it by accident. If the alarm goes off, touch anywhere on the screen to silence it. On watches that let apps use the side button, that works for starting, stopping and silencing too."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Can I use Kerbside without a smartwatch?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -266,6 +274,7 @@
       max-width: 640px;
       margin: 0 auto 28px;
     }
+    .hero p strong { color: var(--text); }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 40px; }
     .btn {
       display: inline-block;
@@ -342,7 +351,9 @@
     .ic.yes { color: var(--green); }
     .ic.no { color: #7d838d; }
     .wip { display: inline-block; background: rgba(255, 200, 31, 0.14); color: var(--yellow); border-radius: 999px; padding: 2px 8px; font-size: 11px; line-height: 1.4; font-weight: 700; white-space: nowrap; vertical-align: middle; }
-    .feats { grid-template-columns: repeat(3, 1fr); }
+    .feats { grid-template-columns: repeat(6, 1fr); }
+    .feat { grid-column: span 2; }
+    .wide-feat, .feat:nth-child(n+6) { grid-column: span 3; }
     .feat { padding: 0 0 20px; overflow: hidden; }
     .feat h3 { font-size: 19px; margin: 18px 20px 4px; }
     .feat p { margin: 0 20px; }
@@ -423,6 +434,8 @@
       .shots { grid-template-columns: repeat(2, 1fr); }
       .nav-links { gap: 16px; }
       .feats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .feat, .feat:nth-child(n+6) { grid-column: span 1; }
+      .wide-feat, .feat:last-child { grid-column: span 2; }
       .feat { padding-bottom: 14px; }
       .feat h3 { font-size: 16px; line-height: 1.3; margin: 12px 12px 4px; }
       .feat p { font-size: 14px; line-height: 1.45; margin: 0 12px; }
@@ -477,9 +490,8 @@
         <div class="badge">Wear OS 3+ &amp; Android 10+</div>
         <h1>Lap timer for RaceBox Mini, right on your watch.</h1>
         <p>
-          Kerbside Race Timer is a lap timing app for Wear OS watches and Android phones. It records a RaceBox Mini
-          or Mini S at 25 Hz with no phone needed in the car, shows live delta, sectors and predicted laps, and
-          exports VBO and CSV.
+          Record your RaceBox Mini or Mini S with <strong>just your watch</strong>. No phone in the car.
+          Big, simple controls <strong>made for racing gloves</strong>.
         </p>
         <div class="cta-row">
           <a href="#demo" class="btn btn-primary">Watch the demo</a>
@@ -564,12 +576,17 @@
     <section id="features">
       <div class="container">
         <h2>Lap timer features for track days</h2>
-        <p class="section-sub">Built for gloves, noise and quick glances.</p>
+        <p class="section-sub">One watch, one RaceBox, big controls.</p>
         <div class="grid feats">
-          <div class="card feat">
-            <svg class="vis" viewBox="0 0 240 114" aria-hidden="true"><rect x="22" y="40" width="46" height="34" rx="8" fill="#1c1f25" stroke="#9aa1ab" /><circle cx="45" cy="57" r="4" fill="#3c8cff" stroke="none" /><g stroke="#ffc81f"><path class="v-w" d="M84 48a13 13 0 0 1 0 18" /><path class="v-w v2" d="M94 41a23 23 0 0 1 0 32" /><path class="v-w v3" d="M104 34a33 33 0 0 1 0 46" /></g><path d="M160 24V10h30v14M160 90v14h30V90" stroke="#3a3e46" /><circle cx="175" cy="57" r="35" fill="#0b0c0e" stroke="#9aa1ab" /><circle class="v-rec" cx="175" cy="57" r="9" fill="#ef4444" stroke="none" /></svg>
-            <h3>Leave the phone in the pits</h3>
-            <p>Your watch records the RaceBox by itself.</p>
+          <div class="card feat wide-feat">
+            <svg class="vis" viewBox="0 0 360 114" aria-hidden="true"><rect x="30" y="40" width="46" height="34" rx="8" fill="#1c1f25" stroke="#9aa1ab" /><circle cx="53" cy="57" r="4" fill="#3c8cff" stroke="none" /><g stroke="#ffc81f"><path class="v-w" d="M92 48a13 13 0 0 1 0 18" /><path class="v-w v2" d="M102 41a23 23 0 0 1 0 32" /><path class="v-w v3" d="M112 34a33 33 0 0 1 0 46" /></g><path d="M165 24V10h30v14M165 90v14h30V90" stroke="#3a3e46" /><circle cx="180" cy="57" r="35" fill="#0b0c0e" stroke="#f5f7fa" /><circle class="v-rec" cx="180" cy="57" r="9" fill="#ef4444" stroke="none" /><g stroke="#4b505a"><rect x="272" y="18" width="42" height="78" rx="8" /><path d="M287 28h12" /></g><path class="v-line" pathLength="1" d="M258 98L328 16" stroke="#ef4444" stroke-width="5" /></svg>
+            <h3>Just your watch and the RaceBox</h3>
+            <p>The watch records and times every lap by itself. Your phone stays in the pits.</p>
+          </div>
+          <div class="card feat wide-feat">
+            <svg class="vis" viewBox="0 0 360 114" aria-hidden="true"><path d="M133 24V10h30v14M133 90v14h30V90" stroke="#3a3e46" /><circle cx="148" cy="57" r="38" fill="#0b0c0e" stroke="#3a3e46" /><circle class="v-line" pathLength="1" cx="148" cy="57" r="30" stroke="#ef4444" stroke-width="5" transform="rotate(-90 148 57)" /><rect x="138" y="47" width="20" height="20" rx="4" fill="#ef4444" stroke="none" /><g class="v-press"><path d="M166 62c-7-6-3-17 7-15l45 12c12 3 20 9 28 9v34h-34c-9 0-15-5-20-12Z" fill="#ffc81f" stroke="#0b0c0e" stroke-width="4" /><path d="M192 73l22 6M198 84l17 4" stroke="#0b0c0e" /><rect x="242" y="60" width="22" height="50" rx="5" fill="#b44cff" stroke="#0b0c0e" stroke-width="4" /></g></svg>
+            <h3>Made for racing gloves</h3>
+            <p>Open the app and it records. Hold to stop, so a stray touch won't end your session.</p>
           </div>
           <div class="card feat">
             <svg class="vis" viewBox="0 0 240 114" aria-hidden="true"><text class="v-num" x="120" y="60" text-anchor="middle" font-size="46" font-weight="900" fill="#22c55e" stroke="none">&#8722;0.43</text><g stroke="none"><rect class="v-box" x="42" y="78" width="46" height="18" rx="5" fill="#b44cff" /><rect class="v-box v2" x="97" y="78" width="46" height="18" rx="5" fill="#22c55e" /><rect class="v-box v3" x="152" y="78" width="46" height="18" rx="5" fill="#ef4444" /></g></svg>
@@ -587,12 +604,12 @@
             <p>Compare laps and find lost time.</p>
           </div>
           <div class="card feat">
-            <svg class="vis" viewBox="0 0 240 114" aria-hidden="true"><g transform="translate(22 -6)"><path d="M40 84C40 34 78 58 92 36S150 12 156 42 122 66 104 80 40 116 40 84Z" stroke="#3a3e46" stroke-width="11" /><path class="v-line" pathLength="1" d="M40 84C40 34 78 58 92 36S150 12 156 42 122 66 104 80 40 116 40 84Z" stroke="#ffc81f" /><path d="M30 82h20" stroke="#f5f7fa" stroke-width="5" stroke-linecap="butt" /><circle class="v-pin" cx="112" cy="25" r="6" fill="#b44cff" stroke="none" /><circle class="v-pin v2" cx="122" cy="66" r="6" fill="#22c55e" stroke="none" /></g></svg>
+            <svg class="vis" viewBox="-60 0 360 114" aria-hidden="true"><g transform="translate(22 -6)"><path d="M40 84C40 34 78 58 92 36S150 12 156 42 122 66 104 80 40 116 40 84Z" stroke="#3a3e46" stroke-width="11" /><path class="v-line" pathLength="1" d="M40 84C40 34 78 58 92 36S150 12 156 42 122 66 104 80 40 116 40 84Z" stroke="#ffc81f" /><path d="M30 82h20" stroke="#f5f7fa" stroke-width="5" stroke-linecap="butt" /><circle class="v-pin" cx="112" cy="25" r="6" fill="#b44cff" stroke="none" /><circle class="v-pin v2" cx="122" cy="66" r="6" fill="#22c55e" stroke="none" /></g></svg>
             <h3>Any track</h3>
             <p>Pick one, draw your own, or import it.</p>
           </div>
           <div class="card feat">
-            <svg class="vis" viewBox="0 0 240 114" aria-hidden="true"><g class="v-file"><path d="M62 14h34l16 16v66H62Z" fill="#1c1f25" stroke="#ffc81f" /><text x="87" y="70" text-anchor="middle" font-size="17" font-weight="800" fill="#ffc81f" stroke="none">VBO</text></g><g class="v-file v2"><path d="M128 14h34l16 16v66h-50Z" fill="#1c1f25" stroke="#22c55e" /><text x="153" y="70" text-anchor="middle" font-size="17" font-weight="800" fill="#22c55e" stroke="none">CSV</text></g></svg>
+            <svg class="vis" viewBox="-60 0 360 114" aria-hidden="true"><g class="v-file"><path d="M62 14h34l16 16v66H62Z" fill="#1c1f25" stroke="#ffc81f" /><text x="87" y="70" text-anchor="middle" font-size="17" font-weight="800" fill="#ffc81f" stroke="none">VBO</text></g><g class="v-file v2"><path d="M128 14h34l16 16v66h-50Z" fill="#1c1f25" stroke="#22c55e" /><text x="153" y="70" text-anchor="middle" font-size="17" font-weight="800" fill="#22c55e" stroke="none">CSV</text></g></svg>
             <h3>Your data, your files</h3>
             <p>Export VBO and CSV. Back up to your Drive.</p>
           </div>
@@ -683,6 +700,10 @@
         <details>
           <summary><h3>Do I need my phone in the car?</h3></summary>
           <p>No. The watch connects straight to the RaceBox and records by itself. Sessions go to your phone when it is back in range.</p>
+        </details>
+        <details>
+          <summary><h3>Can I use it with racing gloves?</h3></summary>
+          <p>Yes, the watch app is designed for it. Recording starts when you open the app, the buttons are large, and stopping or marking the line needs a hold, so a brushed glove won't do it by accident. If the alarm goes off, touch anywhere on the screen to silence it. On watches that let apps use the side button, that works for starting, stopping and silencing too.</p>
         </details>
         <details>
           <summary><h3>Can I use Kerbside without a smartwatch?</h3></summary>
