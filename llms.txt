@@ -7,6 +7,9 @@ Made by Vignesh Narendran (https://vigneshnarendran.com). Independent app, not a
 ## Pages
 
 - [Home](https://kerbside.vigneshnarendran.com/): features, demo video, free vs Pro, questions and answers
+- [How to use a RaceBox Mini with a Wear OS watch](https://kerbside.vigneshnarendran.com/guides/wear-os-lap-timer-racebox-mini.html): Record a RaceBox Mini straight to a Wear OS watch, with no phone in the car: pairing, checks before you drive, starting, stopping and fixing connection problems.
+- [How to move a RaceBox session to RaceChrono with VBO](https://kerbside.vigneshnarendran.com/guides/racebox-mini-vbo-racechrono.html): Get a RaceBox Mini session from Kerbside into RaceChrono as a VBO file: where the file is saved, how to share it, and when to use CSV instead.
+- [How to set a start/finish line and sectors for GPS lap timing](https://kerbside.vigneshnarendran.com/guides/start-finish-line-and-sectors.html): Set up a start/finish line and sectors for GPS lap timing in Kerbside: use a saved track, draw lines on the map, mark the line while driving, or import KML or GPX.
 - [Privacy policy](https://kerbside.vigneshnarendran.com/privacy.html): what the app does with data
 
 ## Questions and answers
@@ -41,7 +44,7 @@ The watch vibrates and shows NOT RECORDING within a few seconds, and keeps tryin
 
 ### How does Kerbside know where the start/finish line is?
 
-Use a saved or built-in track, press MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs.
+Use a saved or built-in track, hold MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs.
 
 ### Is Kerbside free?
 

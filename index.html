@@ -157,7 +157,7 @@
      "name": "How does Kerbside know where the start/finish line is?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Use a saved or built-in track, press MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs."
+      "text": "Use a saved or built-in track, hold MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs."
      }
     },
     {
@@ -206,6 +206,9 @@
     }
     a { color: var(--yellow); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    .trial a, .callout a, .footer-row a { text-decoration: underline; }
+    a.guide { display: block; color: var(--text); }
+    a.guide:hover { text-decoration: none; border-color: var(--yellow); }
     .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
     header {
       position: sticky;
@@ -523,7 +526,7 @@
         <p class="section-sub">What you need: a RaceBox Mini or Mini S, plus a Wear OS 3+ watch or an Android 10+ phone.</p>
         <ol class="flow">
           <li class="card"><svg class="step" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="24" width="24" height="18" rx="4" /><circle class="blink" cx="20" cy="30" r="2" /><path class="wave" d="M37 28a7 7 0 0 1 0 10" /><path class="wave w2" d="M42 24a13 13 0 0 1 0 18" /><path class="wave w3" d="M47 20a19 19 0 0 1 0 26" /></svg><strong>Turn on the RaceBox and tap START.</strong> The watch pairs with it over Bluetooth, and a vibration confirms that data is being recorded.</li>
-          <li class="card"><svg class="step" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 46C12 20 28 30 32 22S52 10 52 26 40 40 34 46s-22 10-22 0Z" /><circle class="dotcar" r="3.5" /></svg><strong>Drive.</strong> Laps are timed from your saved track, from one press of MARK S/F, or from an automatic line.</li>
+          <li class="card"><svg class="step" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 46C12 20 28 30 32 22S52 10 52 26 40 40 34 46s-22 10-22 0Z" /><circle class="dotcar" r="3.5" /></svg><strong>Drive.</strong> Laps are timed from your saved track, from holding MARK S/F at the line, or from an automatic line.</li>
           <li class="card"><svg class="step" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" opacity="0.35" /><circle class="hold" cx="32" cy="32" r="20" pathLength="100" transform="rotate(-90 32 32)" /><rect class="fill" x="25" y="25" width="14" height="14" rx="3" /></svg><strong>Hold to stop.</strong> The session is saved and sent to your phone when it is in range.</li>
           <li class="card"><svg class="step" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 52h44" opacity="0.35" /><path class="bar" d="M18 48V34" /><path class="bar b2" d="M28 48V22" /><path class="bar b3" d="M38 48V28" /><path class="bar b4" d="M48 48V14" /></svg><strong>Review.</strong> Compare laps and sectors on the phone, or export VBO and CSV to other tools.</li>
         </ol>
@@ -532,7 +535,7 @@
 
     <section id="screenshots">
       <div class="container">
-        <h2>On the watch and on the phone</h2>
+        <h2>Lap timing on your watch and phone</h2>
         <p class="section-sub">Big numbers and timing colours you can read at a glance. Screens show sample data.</p>
         <div class="shots">
           <figure><img src="assets/watch-live-delta.webp" width="480" height="480" loading="lazy" alt="Watch dashboard: 0.34 seconds ahead, predicted lap 1:22.66, 142 km/h" /><figcaption>Live delta and predicted lap</figcaption></figure>
@@ -545,7 +548,7 @@
 
     <section id="features">
       <div class="container">
-        <h2>Built for real track days</h2>
+        <h2>Lap timer features for track days</h2>
         <p class="section-sub">Fast to start with gloves on, reliable through long endurance sessions, and built to keep your raw data safe.</p>
         <div class="grid">
           <div class="card">
@@ -708,6 +711,18 @@
       </div>
     </section>
 
+    <section id="guides">
+      <div class="container">
+        <h2>RaceBox Mini and lap timing guides</h2>
+        <p class="section-sub">Short, step-by-step help for your first session.</p>
+        <div class="grid">
+          <a class="card guide" href="guides/wear-os-lap-timer-racebox-mini.html"><h3>Use a RaceBox Mini with a Wear OS watch</h3><p>Pair it, check the signal, record, and leave the phone in the pits.</p></a>
+          <a class="card guide" href="guides/racebox-mini-vbo-racechrono.html"><h3>Move a session to RaceChrono with VBO</h3><p>Find the file, share it, and know when CSV is better.</p></a>
+          <a class="card guide" href="guides/start-finish-line-and-sectors.html"><h3>Set a start/finish line and sectors</h3><p>Four ways to do it, from no setup to exact lines on a map.</p></a>
+        </div>
+      </div>
+    </section>
+
     <section id="faq">
       <div class="container">
         <h2>Questions and answers</h2>
@@ -742,7 +757,7 @@
         </details>
         <details>
           <summary><h3>How does Kerbside know where the start/finish line is?</h3></summary>
-          <p>Use a saved or built-in track, press MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs.</p>
+          <p>Use a saved or built-in track, hold MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs.</p>
         </details>
         <details>
           <summary><h3>Is Kerbside free?</h3></summary>
@@ -776,6 +791,7 @@
           Independent app, not affiliated with or endorsed by RaceBox or RaceChrono. RaceBox and RaceChrono are trademarks of their respective owners.
         </div>
         <div class="footer-links">
+          <a href="#guides">Guides</a>
           <a href="privacy.html">Privacy Policy</a>
           <a href="mailto:vikidj@live.com?subject=Kerbside%20support">Email support</a>
           <a href="#main">Back to top</a>

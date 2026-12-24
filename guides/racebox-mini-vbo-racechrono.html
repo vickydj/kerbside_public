@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to move a RaceBox session to RaceChrono with VBO</title>
+  <meta name="description" content="Get a RaceBox Mini session from Kerbside into RaceChrono as a VBO file: where the file is saved, how to share it, and when to use CSV instead." />
+  <link rel="canonical" href="https://kerbside.vigneshnarendran.com/guides/racebox-mini-vbo-racechrono.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kerbside Race Timer" />
+  <meta property="og:title" content="How to move a RaceBox session to RaceChrono with VBO" />
+  <meta property="og:description" content="Get a RaceBox Mini session from Kerbside into RaceChrono as a VBO file: where the file is saved, how to share it, and when to use CSV instead." />
+  <meta property="og:url" content="https://kerbside.vigneshnarendran.com/guides/racebox-mini-vbo-racechrono.html" />
+  <meta property="og:image" content="https://kerbside.vigneshnarendran.com/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/assets/icon.png" />
+  <link rel="stylesheet" href="guide.css" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "How to move a RaceBox session to RaceChrono with VBO",
+   "description": "Get a RaceBox Mini session from Kerbside into RaceChrono as a VBO file: where the file is saved, how to share it, and when to use CSV instead.",
+   "url": "https://kerbside.vigneshnarendran.com/guides/racebox-mini-vbo-racechrono.html",
+   "mainEntityOfPage": "https://kerbside.vigneshnarendran.com/guides/racebox-mini-vbo-racechrono.html",
+   "image": "https://kerbside.vigneshnarendran.com/assets/og-image.jpg",
+   "datePublished": "2026-12-24",
+   "dateModified": "2026-12-24",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "name": "Vignesh Narendran",
+    "url": "https://vigneshnarendran.com"
+   },
+   "about": {
+    "@id": "https://kerbside.vigneshnarendran.com/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Kerbside",
+     "item": "https://kerbside.vigneshnarendran.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How to move a RaceBox session to RaceChrono with VBO",
+     "item": "https://kerbside.vigneshnarendran.com/guides/racebox-mini-vbo-racechrono.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="../" class="brand"><img src="../assets/icon.png" alt="" width="30" height="30" /><span>KERBSIDE</span></a>
+        <a href="../" class="back">Back to home</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <h1>How to move a RaceBox session to RaceChrono with VBO</h1>
+      <p class="by">By Vignesh Narendran, who makes Kerbside. Updated 24 December 2026.</p>
+<p class="lead">Kerbside saves every session as a VBO file, a common format for GPS lap data that RaceChrono and other tools use. You don't need to convert anything.</p>
+<h2>Send the file</h2>
+<ol>
+<li><strong>Get the session onto the phone.</strong> If the watch recorded it, bring the watch near the phone and wait for the "Session ready" notification.</li>
+<li><strong>Open Sessions</strong> in the Kerbside phone app and find the session.</li>
+<li><strong>Press and hold the session</strong> to select it, then press and hold it again to open its menu. Choose <strong>Share VBO</strong> and pick RaceChrono if it is in the list.</li>
+<li><strong>Not in the list?</strong> Open RaceChrono, use its import option and pick the <code>.vbo</code> file from <code>Downloads/Kerbside</code> on your phone. The exact menu depends on your RaceChrono version.</li>
+</ol>
+<h2>VBO or CSV?</h2>
+<ul><li><strong>VBO</strong> is for lap timing and analysis tools. It holds time, position, speed, heading, height and satellites.</li><li><strong>CSV</strong> is for spreadsheets and your own scripts. With the Data Pack or Pro it holds 28 channels, including the RaceBox's accelerometer and gyro.</li></ul>
+<h2>8 Hz or 25 Hz?</h2>
+<p>Free exports have 8 points a second. The Data Pack and Pro export all 25. Kerbside always records and keeps the full 25 Hz, so if you upgrade later, your older sessions are exported again at the full rate.</p>
+<h2>Why lap times can differ a little</h2>
+<p>Each app times you at its own start/finish line. If the lines are in different places, single laps can come out slightly different. To compare fairly, put the line in the same spot in both.</p>
+<h2>If the file won't open</h2>
+<p>Check that you picked the <code>.vbo</code> file and not the <code>.csv</code>. If it still won't open, <a href="mailto:vikidj@live.com?subject=Kerbside%20VBO%20import">email me</a> with the name and version of the app you're using.</p>
+      <div class="more">
+        <h2>More guides</h2>
+        <ul><li><a href="wear-os-lap-timer-racebox-mini.html">Use a RaceBox Mini with a Wear OS watch</a></li><li><a href="start-finish-line-and-sectors.html">Set a start/finish line and sectors</a></li><li><a href="../">About Kerbside Race Timer</a></li></ul>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="container">Independent app, not affiliated with or endorsed by RaceBox or RaceChrono. RaceBox and RaceChrono are trademarks of their respective owners. <a href="../privacy.html">Privacy Policy</a></div>
+  </footer>
+</body>
+</html>
