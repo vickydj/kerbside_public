@@ -22,6 +22,10 @@ Kerbside Race Timer is a lap timer and telemetry app for Wear OS watches and And
 
 No. The watch connects straight to the RaceBox and records by itself. Sessions go to your phone when it is back in range.
 
+### Can I use it with racing gloves?
+
+Yes, the watch app is designed for it. Recording starts when you open the app, the buttons are large, and stopping or marking the line needs a hold, so a brushed glove won't do it by accident. If the alarm goes off, touch anywhere on the screen to silence it. On watches that let apps use the side button, that works for starting, stopping and silencing too.
+
 ### Can I use Kerbside without a smartwatch?
 
 Yes. The Android phone app can record the RaceBox directly and show the live dashboard. Keep the phone in the car, for example in a mount.
