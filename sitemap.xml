@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://kerbside.vigneshnarendran.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <video:video>
       <video:thumbnail_loc>https://kerbside.vigneshnarendran.com/assets/kerbside-demo-poster.jpg</video:thumbnail_loc>
       <video:title>Kerbside Race Timer demo: RaceBox Mini lap timing on a Wear OS watch and phone</video:title>
