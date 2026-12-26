@@ -1,6 +1,6 @@
 # Kerbside Race Timer
 
-> Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, and exports VBO and CSV.
+> Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, gives driving tips from your own laps, and exports VBO and CSV.
 
 Made by Vignesh Narendran (https://vigneshnarendran.com). Independent app, not affiliated with or endorsed by RaceBox or RaceChrono.
 
@@ -40,7 +40,7 @@ Watches with Wear OS 3 or newer, and phones with Android 10 or newer. There is n
 
 ### Can I open Kerbside sessions in RaceChrono?
 
-Kerbside exports VBO, a format RaceChrono can import, and CSV for spreadsheets and other tools. Exports are saved in the phone's Downloads/Kerbside folder. Free exports are 8 Hz; full 25 Hz exports are part of the Data Pack and Pro.
+Kerbside exports VBO, a format RaceChrono can import, and CSV for spreadsheets and other tools. Exports are saved in the phone's Downloads/Kerbside folder. Free exports are 5 Hz; full 25 Hz exports are part of the Data Pack and Pro.
 
 ### What happens if the RaceBox disconnects during a session?
 
@@ -50,9 +50,17 @@ The watch vibrates and shows NOT RECORDING within a few seconds, and keeps tryin
 
 Use a saved or built-in track, hold MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs.
 
+### Where do the driving tips come from?
+
+From your own laps. Kerbside finds the corners where you lost time and shows the lap where you did it better, for example with less coasting. It needs three clean laps of a session.
+
+### Can Kerbside suggest a better racing line?
+
+Yes, as a beta. Kerbside compares the lines you drove in one session and shows where one of them was faster, for example a wider entry. It needs three clean laps and works offline on your phone. It only knows your own laps, not the track's edges, so it never draws an ideal line. Try a hint only when there is room and the track is clear.
+
 ### Is Kerbside free?
 
-Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. The Analysis Pack adds the track map, graphs, force circle and lap comparison. The Data Pack adds 25 Hz exports and Google Drive backup. Pro has both, and everything added later. Each is a one-time purchase, with no subscriptions and no ads, and everything can be tried free for 7 days.
+Live lap timing, delta, sectors, the lap table, the track editor, weather notes and 5 Hz exports are free. The Analysis Pack adds the track map, graphs, force circle, lap comparison, driving tips and lines to try. The Data Pack adds 25 Hz exports and Google Drive backup. Pro has both, and everything added later. Each is a one-time purchase, with no subscriptions and no ads, and everything can be tried free for 7 days.
 
 ### Where is my data stored?
 

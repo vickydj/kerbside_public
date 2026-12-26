@@ -59,14 +59,20 @@
     "https://kerbside.vigneshnarendran.com/assets/watch-live-delta.webp",
     "https://kerbside.vigneshnarendran.com/assets/watch-new-best-lap.webp",
     "https://kerbside.vigneshnarendran.com/assets/phone-live-dashboard.webp",
-    "https://kerbside.vigneshnarendran.com/assets/phone-lap-times.webp"
+    "https://kerbside.vigneshnarendran.com/assets/phone-lap-times.webp",
+    "https://kerbside.vigneshnarendran.com/assets/phone-driving-tips.webp",
+    "https://kerbside.vigneshnarendran.com/assets/phone-lines-to-try.webp",
+    "https://kerbside.vigneshnarendran.com/assets/phone-compare-laps.webp"
    ],
    "featureList": [
     "25 Hz recording from RaceBox Mini and Mini S over Bluetooth",
     "Standalone recording on a Wear OS watch",
     "Live delta, predicted lap and sectors",
     "Vibration alarm when recording stops",
-    "Lap comparison, track maps and telemetry graphs",
+    "Lap comparison, also between sessions, with track maps and telemetry graphs",
+    "Driving tips from your own laps",
+    "Racing line hints from your own laps (beta)",
+    "Weather and track condition with each session",
     "VBO and CSV export"
    ],
    "offers": {
@@ -149,7 +155,7 @@
      "name": "Can I open Kerbside sessions in RaceChrono?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Kerbside exports VBO, a format RaceChrono can import, and CSV for spreadsheets and other tools. Exports are saved in the phone's Downloads/Kerbside folder. Free exports are 8 Hz; full 25 Hz exports are part of the Data Pack and Pro."
+      "text": "Kerbside exports VBO, a format RaceChrono can import, and CSV for spreadsheets and other tools. Exports are saved in the phone's Downloads/Kerbside folder. Free exports are 5 Hz; full 25 Hz exports are part of the Data Pack and Pro."
      }
     },
     {
@@ -170,10 +176,26 @@
     },
     {
      "@type": "Question",
+     "name": "Where do the driving tips come from?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "From your own laps. Kerbside finds the corners where you lost time and shows the lap where you did it better, for example with less coasting. It needs three clean laps of a session."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Kerbside suggest a better racing line?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, as a beta. Kerbside compares the lines you drove in one session and shows where one of them was faster, for example a wider entry. It needs three clean laps and works offline on your phone. It only knows your own laps, not the track's edges, so it never draws an ideal line. Try a hint only when there is room and the track is clear."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Is Kerbside free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. The Analysis Pack adds the track map, graphs, force circle and lap comparison. The Data Pack adds 25 Hz exports and Google Drive backup. Pro has both, and everything added later. Each is a one-time purchase, with no subscriptions and no ads, and everything can be tried free for 7 days."
+      "text": "Live lap timing, delta, sectors, the lap table, the track editor, weather notes and 5 Hz exports are free. The Analysis Pack adds the track map, graphs, force circle, lap comparison, driving tips and lines to try. The Data Pack adds 25 Hz exports and Google Drive backup. Pro has both, and everything added later. Each is a one-time purchase, with no subscriptions and no ads, and everything can be tried free for 7 days."
      }
     },
     {
@@ -352,7 +374,7 @@
     .ic.no { color: #7d838d; }
     .feats { grid-template-columns: repeat(6, 1fr); }
     .feat { grid-column: span 2; }
-    .wide-feat, .feat:nth-child(n+6) { grid-column: span 3; }
+    .wide-feat, .feat:nth-child(n+9) { grid-column: span 3; }
     .feat { padding: 0 0 20px; overflow: hidden; }
     .feat h3 { font-size: 19px; margin: 18px 20px 4px; }
     .feat p { margin: 0 20px; }
@@ -419,9 +441,12 @@
     @keyframes drop { from { opacity: 0; transform: translateY(-26px); } }
     @keyframes grow { from { transform: scaleY(0); } }
     .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: center; }
+    #find-time .shots { align-items: start; }
     .shots figure { margin: 0; text-align: center; }
     .shots img { width: 100%; height: auto; display: block; margin: 0 auto; }
     .shots .phone { border-radius: 18px; border: 1px solid var(--border); max-width: 220px; }
+    figcaption strong { color: var(--text); }
+    .beta { display: inline-block; padding: 0 7px; border-radius: 5px; background: var(--yellow); color: #0b0c0e; font-size: 11px; line-height: 18px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 1px; }
     figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; }
     details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
     summary { cursor: pointer; font-weight: 700; }
@@ -435,8 +460,8 @@
       .shots { grid-template-columns: repeat(2, 1fr); }
       .nav-links { gap: 16px; }
       .feats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .feat, .feat:nth-child(n+6) { grid-column: span 1; }
-      .wide-feat, .feat:last-child { grid-column: span 2; }
+      .feat, .feat:nth-child(n+9) { grid-column: span 1; }
+      .wide-feat { grid-column: span 2; }
       .feat { padding-bottom: 14px; }
       .feat h3 { font-size: 16px; line-height: 1.3; margin: 12px 12px 4px; }
       .feat p { font-size: 14px; line-height: 1.45; margin: 0 12px; }
@@ -569,13 +594,27 @@
     <section id="screenshots">
       <div class="container">
         <h2>Lap timing on your watch and phone</h2>
-        <p class="section-sub">Big numbers and timing colours you can read at a glance. Screens show sample data.</p>
+        <p class="section-sub">Big numbers and timing colours you can read at a glance. Real laps, from a street circuit in Mumbai.</p>
         <div class="shots">
-          <figure><img src="assets/watch-live-delta.webp" width="480" height="480" loading="lazy" alt="Watch dashboard: 0.34 seconds ahead, predicted lap 1:22.66, 142 km/h" /><figcaption>Live delta and predicted lap</figcaption></figure>
-          <figure><img src="assets/watch-new-best-lap.webp" width="480" height="480" loading="lazy" alt="Watch showing a new best lap of 1:22.21 in purple" /><figcaption>New best lap</figcaption></figure>
+          <figure><img src="assets/watch-live-delta.webp" width="480" height="480" loading="lazy" alt="Watch dashboard: 1.65 seconds ahead, predicted lap 1:55.24, 155 km/h" /><figcaption>Live delta and predicted lap</figcaption></figure>
+          <figure><img src="assets/watch-new-best-lap.webp" width="480" height="480" loading="lazy" alt="Watch showing a new best lap of 1:54.72 in purple" /><figcaption>New best lap</figcaption></figure>
           <figure><img class="phone" src="assets/phone-live-dashboard.webp" width="540" height="1202" loading="lazy" alt="Phone dashboard with delta, predicted lap, speed, last, best and ideal lap, and sectors" /><figcaption>Phone dashboard</figcaption></figure>
           <figure><img class="phone" src="assets/phone-lap-times.webp" width="540" height="1202" loading="lazy" alt="Phone lap table with five laps, three sector times each and top speed" /><figcaption>Laps and sectors</figcaption></figure>
         </div>
+      </div>
+    </section>
+
+    <section id="find-time">
+      <div class="container">
+        <h2>Find your lost time</h2>
+        <p class="section-sub">Kerbside learns from your own laps, on your phone. No internet needed.</p>
+        <div class="shots">
+          <figure><img class="phone" src="assets/phone-driving-tips.webp" width="540" height="1202" loading="lazy" alt="Phone tips: less coasting in turn 7 is worth 0.52 seconds, carry more speed in turn 4 is worth 0.19 seconds" /><figcaption><strong>Driving tips.</strong> Where you lost time, and the lap you did it better.</figcaption></figure>
+          <figure><img class="phone" src="assets/phone-lines-to-try.webp" width="540" height="1202" loading="lazy" alt="Phone page Lines to try, beta: start wider in turn 6 is worth 0.21 seconds" /><figcaption><strong>Lines to try</strong> <span class="beta">Beta</span> Which of your own lines was faster.</figcaption></figure>
+          <figure><img class="phone" src="assets/phone-two-lines.webp" width="540" height="1202" loading="lazy" alt="Map of turn 6 with two lines: the usual one in colour, the quicker lap 4 in white" /><figcaption><strong>Both lines on the map.</strong> The white one was quicker.</figcaption></figure>
+          <figure><img class="phone" src="assets/phone-compare-laps.webp" width="540" height="1202" loading="lazy" alt="Phone graphs of speed, time difference and g-forces for lap 4 against lap 5" /><figcaption><strong>Compare laps.</strong> Even from another session.</figcaption></figure>
+        </div>
+        <p class="note">Hints compare your own laps only. The app doesn't know the track's edges. Try them with room and a clear track.</p>
       </div>
     </section>
 
@@ -607,7 +646,22 @@
           <div class="card feat">
             <svg class="vis" viewBox="0 0 240 114" aria-hidden="true"><path d="M24 14v84h196" stroke="#3a3e46" /><path class="v-line" pathLength="1" d="M28 70C46 20 58 22 72 60S96 90 112 52 140 20 156 48 182 84 216 30" stroke="#9aa1ab" /><path class="v-line v2" pathLength="1" d="M28 62C46 12 60 18 74 50S98 78 112 42 142 14 158 38 184 72 216 20" stroke="#b44cff" stroke-width="4" /></svg>
             <h3>Maps and graphs</h3>
-            <p>Compare laps and find lost time.</p>
+            <p>Compare any two laps, corner by corner.</p>
+          </div>
+          <div class="card feat">
+            <svg class="vis" viewBox="0 0 240 114" aria-hidden="true"><path d="M30 30h60c50 0 50 60 100 60h20" stroke="#3a3e46" stroke-width="13" /><path class="v-line" pathLength="1" d="M30 30h60c50 0 50 60 100 60h20" stroke="#ffc81f" /><circle class="v-pin" cx="140" cy="60" r="8" fill="#22c55e" stroke="none" /><text class="v-num" x="186" y="46" text-anchor="middle" font-size="24" font-weight="900" fill="#22c55e" stroke="none">0.52 s</text></svg>
+            <h3>Driving tips</h3>
+            <p>Where to find time, from your own laps.</p>
+          </div>
+          <div class="card feat">
+            <svg class="vis" viewBox="0 0 240 114" aria-hidden="true"><path d="M58 108C58 50 92 28 206 28" stroke="#2b2f37" stroke-width="30" stroke-linecap="butt" /><path class="v-line" pathLength="1" d="M66 108C64 56 98 32 206 32" stroke="#22c55e" stroke-width="4" /><path class="v-line v2" pathLength="1" d="M50 108C50 58 92 26 206 24" stroke="#f5f7fa" stroke-width="4" /></svg>
+            <h3>Lines to try <span class="beta">Beta</span></h3>
+            <p>See which of your lines was faster.</p>
+          </div>
+          <div class="card feat">
+            <svg class="vis" viewBox="0 0 240 114" aria-hidden="true"><circle class="v-pin" cx="88" cy="46" r="17" stroke="#ffc81f" /><path d="M96 78h58a17 17 0 0 0 0-34 26 26 0 0 0-49-5 20 20 0 0 0-9 39Z" fill="#1c1f25" stroke="#9aa1ab" /><g stroke="#3c8cff"><path class="v-w" d="M108 90l-4 9" /><path class="v-w v2" d="M127 90l-4 9" /><path class="v-w v3" d="M146 90l-4 9" /></g></svg>
+            <h3>Weather, dry or wet</h3>
+            <p>Saved with each session.</p>
           </div>
           <div class="card feat">
             <svg class="vis" viewBox="-60 0 360 114" aria-hidden="true"><g transform="translate(22 -6)"><path d="M40 84C40 34 78 58 92 36S150 12 156 42 122 66 104 80 40 116 40 84Z" stroke="#3a3e46" stroke-width="11" /><path class="v-line" pathLength="1" d="M40 84C40 34 78 58 92 36S150 12 156 42 122 66 104 80 40 116 40 84Z" stroke="#ffc81f" /><path d="M30 82h20" stroke="#f5f7fa" stroke-width="5" stroke-linecap="butt" /><circle class="v-pin" cx="112" cy="25" r="6" fill="#b44cff" stroke="none" /><circle class="v-pin v2" cx="122" cy="66" r="6" fill="#22c55e" stroke="none" /></g></svg>
@@ -648,6 +702,13 @@
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
               </tr>
               <tr>
+                <th scope="row">Weather and track condition</th>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+              <tr>
                 <th scope="row">Map, graphs and force circle</th>
                 <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
@@ -655,7 +716,21 @@
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
               </tr>
               <tr>
-                <th scope="row">Compare laps</th>
+                <th scope="row">Compare laps and sessions</th>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Driving tips</th>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+                <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
+                <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Lines to try <span class="beta">Beta</span></th>
                 <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
                 <td><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes</span></td>
                 <td><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No</span></td>
@@ -663,8 +738,8 @@
               </tr>
               <tr>
                 <th scope="row">VBO and CSV export</th>
-                <td class="val">8 Hz</td>
-                <td class="val">8 Hz</td>
+                <td class="val">5 Hz</td>
+                <td class="val">5 Hz</td>
                 <td class="val">25 Hz</td>
                 <td class="val">25 Hz</td>
               </tr>
@@ -738,7 +813,7 @@
         </details>
         <details>
           <summary><h3>Can I open Kerbside sessions in RaceChrono?</h3></summary>
-          <p>Kerbside exports VBO, a format RaceChrono can import, and CSV for spreadsheets and other tools. Exports are saved in the phone's Downloads/Kerbside folder. Free exports are 8 Hz; full 25 Hz exports are part of the Data Pack and Pro.</p>
+          <p>Kerbside exports VBO, a format RaceChrono can import, and CSV for spreadsheets and other tools. Exports are saved in the phone's Downloads/Kerbside folder. Free exports are 5 Hz; full 25 Hz exports are part of the Data Pack and Pro.</p>
         </details>
         <details>
           <summary><h3>What happens if the RaceBox disconnects during a session?</h3></summary>
@@ -749,8 +824,16 @@
           <p>Use a saved or built-in track, hold MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs.</p>
         </details>
         <details>
+          <summary><h3>Where do the driving tips come from?</h3></summary>
+          <p>From your own laps. Kerbside finds the corners where you lost time and shows the lap where you did it better, for example with less coasting. It needs three clean laps of a session.</p>
+        </details>
+        <details>
+          <summary><h3>Can Kerbside suggest a better racing line?</h3></summary>
+          <p>Yes, as a beta. Kerbside compares the lines you drove in one session and shows where one of them was faster, for example a wider entry. It needs three clean laps and works offline on your phone. It only knows your own laps, not the track's edges, so it never draws an ideal line. Try a hint only when there is room and the track is clear.</p>
+        </details>
+        <details>
           <summary><h3>Is Kerbside free?</h3></summary>
-          <p>Live lap timing, delta, sectors, the lap table, the track editor and 8 Hz exports are free. The Analysis Pack adds the track map, graphs, force circle and lap comparison. The Data Pack adds 25 Hz exports and Google Drive backup. Pro has both, and everything added later. Each is a one-time purchase, with no subscriptions and no ads, and everything can be tried free for 7 days.</p>
+          <p>Live lap timing, delta, sectors, the lap table, the track editor, weather notes and 5 Hz exports are free. The Analysis Pack adds the track map, graphs, force circle, lap comparison, driving tips and lines to try. The Data Pack adds 25 Hz exports and Google Drive backup. Pro has both, and everything added later. Each is a one-time purchase, with no subscriptions and no ads, and everything can be tried free for 7 days.</p>
         </details>
         <details>
           <summary><h3>Where is my data stored?</h3></summary>
@@ -804,7 +887,7 @@
        ['.shots figure:nth-child(-n+2)', 'scale(.7) rotate(-14deg)', 2],
        ['.shots figure:nth-child(n+3)', 'translateY(70px)', 2],
        ['.feat', 'translateY(40px) scale(.96)', 3],
-       ['.plans tbody tr', 'translateX(-24px)', 6],
+       ['.plans tbody tr', 'translateX(-24px)', 10],
        ['.trial, .trial + .note, .callout', 'translateY(20px)', 1],
        ['.guide', 'translateX(40px)', 3],
        ['#faq details', 'translateY(18px)', 1]].forEach(function (r) {
