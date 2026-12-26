@@ -85,7 +85,7 @@
         <strong>App:</strong> Kerbside Race Timer (Android &amp; Wear OS) ·
         <strong>Package:</strong> <code>com.vigneshnarendran.racetimer</code><br />
         <strong>Developer:</strong> Vignesh Narendran ·
-        <strong>Last updated:</strong> 22 December 2026
+        <strong>Last updated:</strong> 26 December 2026
       </div>
 
       <div class="summary">
@@ -93,6 +93,7 @@
           <strong>Short version:</strong> Kerbside has <strong>no developer servers, no user accounts, no ads, and no analytics</strong>.
           We do not collect, sell, or share your personal data. Your lap recordings and telemetry stay on your own devices —
           and, only if you turn on backup, inside a private folder in your own Google Drive.
+          Maps, track search and, if you turn it on, weather come from other services: see sections 3 and 4.
         </p>
       </div>
 
@@ -141,17 +142,27 @@
         When you open the Track Editor or tap "Search OpenStreetMap near me", your phone requests map tiles from
         <code>tile.openstreetmap.org</code> or track geometries from an OpenStreetMap Overpass API server
         (<code>maps.mail.ru</code>). Those requests naturally transmit the requested area coordinates and your device's IP
-        address to those services according to their respective privacy policies.
+        address to those services according to their respective privacy policies. From version 0.3.18, the search sends only
+        the area of your last session, rounded to about 5 km.
       </p>
 
-      <h2>4. In-App Purchases (Google Play Billing)</h2>
+      <h2>4. Weather (Optional, from Version 0.3.18)</h2>
+      <p>
+        If you turn it on, the app asks <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> and
+        <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a> for the weather at your sessions.
+        It sends the area of your saved track, rounded to about 5 km, and to NASA the date of the session. It never sends your
+        GPS position, name, account or lap times. As with any internet request, these services see your device's IP address.
+        Weather is off until you say yes, and you can switch it off in Setup at any time.
+      </p>
+
+      <h2>5. In-App Purchases (Google Play Billing)</h2>
       <p>
         Optional one-time purchases (Pro, Analysis Pack, Data Pack, and Tip me) are processed entirely by Google Play.
         Kerbside does not receive or store your payment card or billing address. Purchase verification is performed
         locally on your device using Google Play's license key.
       </p>
 
-      <h2>5. No Tracking, Ads, or Third-Party Analytics</h2>
+      <h2>6. No Tracking, Ads, or Third-Party Analytics</h2>
       <ul>
         <li>No advertising SDKs or ad identifiers.</li>
         <li>No third-party analytics, telemetry, or profiling SDKs.</li>
@@ -159,7 +170,7 @@
         <li>We do not sell, rent, or trade your data.</li>
       </ul>
 
-      <h2>6. Data Retention &amp; Deletion</h2>
+      <h2>7. Data Retention &amp; Deletion</h2>
       <p>
         Because Kerbside does not store data on our servers, you have full control over your data:
       </p>
@@ -170,18 +181,18 @@
         <li>Delete the <code>Kerbside</code> folder in your Google Drive to erase all cloud backups.</li>
       </ul>
 
-      <h2>7. Children's Privacy</h2>
+      <h2>8. Children's Privacy</h2>
       <p>
         Kerbside Race Timer is designed for adult motorsport and track-day drivers and is not directed at children under 13.
         We do not knowingly collect personal information from children.
       </p>
 
-      <h2>8. Changes to This Policy</h2>
+      <h2>9. Changes to This Policy</h2>
       <p>
         If we change how the app handles data, we will update this page and change the "Last updated" date above.
       </p>
 
-      <h2>9. Contact</h2>
+      <h2>10. Contact</h2>
       <p>
         If you have any questions about this Privacy Policy or your data, contact:<br />
         <strong>Vignesh Narendran</strong><br />
