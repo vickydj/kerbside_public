@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://kerbside.vigneshnarendran.com/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://kerbside.vigneshnarendran.com/assets/kerbside-explainer-poster.jpg</video:thumbnail_loc>
-      <video:title>Kerbside Race Timer explained: RaceBox Mini, watch and phone, with no phone in the car</video:title>
-      <video:description>A 100-second explainer for the Kerbside Race Timer lap timing app: a RaceBox Mini and a Wear OS watch in the car with no phone, live lap times, the connection alarm, the session moving to the phone, and comparing laps. Real app screens, with lap data from a real race.</video:description>
+      <video:title>Kerbside Race Timer: lap timing with a RaceBox Mini, a watch and a phone</video:title>
+      <video:description>A 93-second video of the Kerbside lap timer: RaceBox Mini and a Wear OS watch in the car, live lap times, the connection alarm, then driving tips, lines to try, lap comparison and progress on the phone. Real app screens and real laps from Mumbai.</video:description>
       <video:content_loc>https://kerbside.vigneshnarendran.com/assets/kerbside-explainer.mp4</video:content_loc>
-      <video:duration>101</video:duration>
-      <video:publication_date>2026-12-25</video:publication_date>
+      <video:duration>93</video:duration>
+      <video:publication_date>2026-12-27</video:publication_date>
     </video:video>
   </url>
   <url>
