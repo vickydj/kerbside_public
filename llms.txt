@@ -1,6 +1,6 @@
 # Kerbside Race Timer
 
-> Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, gives driving tips from your own laps, and exports VBO and CSV.
+> Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, gives driving tips from your own laps, shows progress per track, opens files from RaceChrono, AiM (.gpk), VBO and CSV, and exports VBO and CSV.
 
 Made by Vignesh Narendran (https://vigneshnarendran.com). Independent app, not affiliated with or endorsed by RaceBox or RaceChrono.
 
@@ -16,7 +16,15 @@ Made by Vignesh Narendran (https://vigneshnarendran.com). Independent app, not a
 
 ### What is Kerbside Race Timer?
 
-Kerbside Race Timer is a lap timer and telemetry app for Wear OS watches and Android phones. It connects over Bluetooth to a RaceBox Mini or Mini S GPS logger, records its 25 Hz data, and shows lap times, sectors and live delta while you drive.
+Kerbside Race Timer is a lap timer app for Wear OS watches and Android phones. It connects over Bluetooth to a RaceBox Mini or Mini S, records it 25 times a second, shows your lap times while you drive, and helps you find lost time afterwards.
+
+### How do I try it?
+
+Use the "Join the free test" button on this page and send the email address you use on Google Play. You get a link back to install it. Lap timing is free, and everything else is free for 7 days.
+
+### Do I need a RaceBox?
+
+For live lap times, yes: a RaceBox Mini or Mini S. Without one, you can open files from RaceChrono, AiM (.gpk), or VBO and CSV files from other apps, and see laps, tips and graphs.
 
 ### Do I need my phone in the car?
 
@@ -60,8 +68,12 @@ Yes, as a beta. Kerbside compares the lines you drove in one session and shows w
 
 ### Is Kerbside free?
 
-Live lap timing, delta, sectors, the lap table, the track editor, weather notes and 5 Hz exports are free. The Analysis Pack adds the track map, graphs, force circle, lap comparison, driving tips and lines to try. The Data Pack adds 25 Hz exports and Google Drive backup. Pro has both, and everything added later. Each is a one-time purchase, with no subscriptions and no ads, and everything can be tried free for 7 days.
+Lap times, live delta, sectors, weather, opening files from other apps, your best lap of every session and 5 Hz exports are free. The Analysis Pack adds maps, graphs, lap comparison, driving tips and lines to try. The Data Pack adds 25 Hz exports and raw files. Pro has both, and everything added later. You pay once. No subscription, no ads, and everything is free to try for 7 days.
 
 ### Where is my data stored?
 
-On your own watch and phone. Kerbside has no accounts, analytics or developer servers. If you turn on backup, sessions go to your own Google Drive.
+On your own watch and phone. Kerbside has no accounts, analytics or developer servers.
+
+### Can I use miles per hour?
+
+Yes. Choose metric, US or UK units in Setup. Speed, distance, temperature and rain follow.
