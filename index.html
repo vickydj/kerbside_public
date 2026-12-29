@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kerbside Race Timer: Wear OS Lap Timer for RaceBox Mini</title>
-  <meta name="description" content="Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, and exports VBO and CSV." />
+  <meta name="description" content="Lap timer app for Wear OS and Android. Records a RaceBox Mini live at 25 Hz, or opens laps from RaceChrono, AiM, VBO and CSV. Shows where you lost time." />
   <link rel="canonical" href="https://kerbside.vigneshnarendran.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" />
   <meta name="author" content="Vignesh Narendran" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kerbside Race Timer" />
   <meta property="og:title" content="Kerbside Race Timer: Wear OS lap timer for RaceBox Mini" />
-  <meta property="og:description" content="Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, and exports VBO and CSV." />
+  <meta property="og:description" content="Lap timer app for Wear OS and Android. Records a RaceBox Mini live at 25 Hz, or opens laps from RaceChrono, AiM, VBO and CSV. Shows where you lost time." />
   <meta property="og:url" content="https://kerbside.vigneshnarendran.com/" />
   <meta property="og:image" content="https://kerbside.vigneshnarendran.com/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -48,7 +48,7 @@
    "name": "Kerbside Race Timer",
    "alternateName": "Kerbside",
    "url": "https://kerbside.vigneshnarendran.com/",
-   "description": "Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, and exports VBO and CSV.",
+   "description": "Lap timer app for Wear OS and Android. Records a RaceBox Mini live at 25 Hz, or opens laps from RaceChrono, AiM, VBO and CSV. Shows where you lost time.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Android 10 or later, Wear OS 3 or later",
    "image": "https://kerbside.vigneshnarendran.com/assets/icon.png",
@@ -126,6 +126,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "For live lap times, yes: a RaceBox Mini or Mini S. Without one, you can open files from RaceChrono, AiM (.gpk), or VBO and CSV files from other apps, and see laps, tips and graphs. iRacing files (.ibt) are an early test."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use Kerbside only to look at laps I already recorded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Choose \"No, I'll import files\" when the app asks if you have a RaceBox, and it hides everything for recording. Then tap Import, or share a file to Kerbside from another app: VBO, CSV, AiM .gpk, or iRacing .ibt (early test). Lap times are free. Maps, graphs and driving tips are free for 7 days, then part of the Analysis Pack. Tips need a file with 8 or more readings a second."
      }
     },
     {
@@ -566,6 +574,7 @@
           Drive with <strong>just your watch</strong>. No phone in the car.
           Then see <strong>where you lost time</strong>, corner by corner.
         </p>
+        <p><strong>No RaceBox?</strong> <a href="#setups">Import your laps</a> from RaceChrono, AiM or any app with VBO or CSV.</p>
         <div class="cta-row">
           <a href="#try" class="btn btn-primary">Try it free</a>
           <a href="#demo" class="btn btn-secondary">Watch the video (1:33)</a>
@@ -653,10 +662,10 @@
             <li><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes: </span><span>Big live dashboard</span></li>
             <li><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes: </span><span>Same laps, tips and graphs</span></li>
           </ul></div>
-          <div class="card setup"><h3>No RaceBox</h3><ul class="list">
+          <div class="card setup"><h3>No RaceBox: import</h3><ul class="list">
             <li><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes: </span><span>Open files from RaceChrono, AiM (.gpk), or VBO and CSV</span></li>
             <li><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes: </span><span>iRacing files (.ibt) <span class="beta">Early test</span></span></li>
-            <li><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes: </span><span>Same laps, tips and graphs</span></li>
+            <li><svg class="ic yes" aria-hidden="true"><use href="#i-yes" /></svg><span class="sr">Yes: </span><span>Same laps, tips and graphs. No watch needed</span></li>
             <li><svg class="ic no" aria-hidden="true"><use href="#i-no" /></svg><span class="sr">No: </span><span>Live lap times</span></li>
           </ul></div>
         </div>
@@ -893,6 +902,10 @@
         <details>
           <summary><h3>Do I need a RaceBox?</h3></summary>
           <p>For live lap times, yes: a RaceBox Mini or Mini S. Without one, you can open files from RaceChrono, AiM (.gpk), or VBO and CSV files from other apps, and see laps, tips and graphs. iRacing files (.ibt) are an early test.</p>
+        </details>
+        <details>
+          <summary><h3>Can I use Kerbside only to look at laps I already recorded?</h3></summary>
+          <p>Yes. Choose "No, I'll import files" when the app asks if you have a RaceBox, and it hides everything for recording. Then tap Import, or share a file to Kerbside from another app: VBO, CSV, AiM .gpk, or iRacing .ibt (early test). Lap times are free. Maps, graphs and driving tips are free for 7 days, then part of the Analysis Pack. Tips need a file with 8 or more readings a second.</p>
         </details>
         <details>
           <summary><h3>Do I need my phone in the car?</h3></summary>

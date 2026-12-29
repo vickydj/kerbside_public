@@ -26,6 +26,10 @@ Use the "Join the free test" button on this page and send the email address you 
 
 For live lap times, yes: a RaceBox Mini or Mini S. Without one, you can open files from RaceChrono, AiM (.gpk), or VBO and CSV files from other apps, and see laps, tips and graphs. iRacing files (.ibt) are an early test.
 
+### Can I use Kerbside only to look at laps I already recorded?
+
+Yes. Choose "No, I'll import files" when the app asks if you have a RaceBox, and it hides everything for recording. Then tap Import, or share a file to Kerbside from another app: VBO, CSV, AiM .gpk, or iRacing .ibt (early test). Lap times are free. Maps, graphs and driving tips are free for 7 days, then part of the Analysis Pack. Tips need a file with 8 or more readings a second.
+
 ### Do I need my phone in the car?
 
 No. The watch connects straight to the RaceBox and records by itself. Sessions go to your phone when it is back in range.
