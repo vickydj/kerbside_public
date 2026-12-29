@@ -1,6 +1,6 @@
 # Kerbside Race Timer
 
-> Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, gives driving tips from your own laps, shows progress per track, opens files from RaceChrono, AiM (.gpk), VBO and CSV, and exports VBO and CSV.
+> Lap timer app for Wear OS watches and Android phones. Records a RaceBox Mini or Mini S at 25 Hz, shows live delta and sectors, gives driving tips from your own laps, shows progress per track, suggests lines to try (beta), opens files from RaceChrono, AiM (.gpk), VBO and CSV, and exports VBO and CSV.
 
 Made by Vignesh Narendran (https://vigneshnarendran.com). Independent app, not affiliated with or endorsed by RaceBox or RaceChrono.
 
@@ -9,7 +9,7 @@ Made by Vignesh Narendran (https://vigneshnarendran.com). Independent app, not a
 - [Home](https://kerbside.vigneshnarendran.com/): features, demo video, free vs Pro, questions and answers
 - [How to use a RaceBox Mini with a Wear OS watch](https://kerbside.vigneshnarendran.com/guides/wear-os-lap-timer-racebox-mini.html): Record a RaceBox Mini straight to a Wear OS watch, with no phone in the car: pairing, checks before you drive, starting, stopping and fixing connection problems.
 - [How to move a RaceBox session to RaceChrono with VBO](https://kerbside.vigneshnarendran.com/guides/racebox-mini-vbo-racechrono.html): Get a RaceBox Mini session from Kerbside into RaceChrono as a VBO file: where the file is saved, how to share it, and when to use CSV instead.
-- [How to set a start/finish line and sectors for GPS lap timing](https://kerbside.vigneshnarendran.com/guides/start-finish-line-and-sectors.html): Set up a start/finish line and sectors for GPS lap timing in Kerbside: use a saved track, draw lines on the map, mark the line while driving, or import KML or GPX.
+- [How to set a start/finish line and sectors for GPS lap timing](https://kerbside.vigneshnarendran.com/guides/start-finish-line-and-sectors.html): Set up a start/finish line and sectors for GPS lap timing in Kerbside: use a saved track, draw lines on the map, just drive and move the line later, or import KML or GPX.
 - [Privacy policy](https://kerbside.vigneshnarendran.com/privacy.html): what the app does with data
 
 ## Questions and answers
@@ -24,7 +24,7 @@ Use the "Join the free test" button on this page and send the email address you 
 
 ### Do I need a RaceBox?
 
-For live lap times, yes: a RaceBox Mini or Mini S. Without one, you can open files from RaceChrono, AiM (.gpk), or VBO and CSV files from other apps, and see laps, tips and graphs.
+For live lap times, yes: a RaceBox Mini or Mini S. Without one, you can open files from RaceChrono, AiM (.gpk), or VBO and CSV files from other apps, and see laps, tips and graphs. iRacing files (.ibt) are an early test.
 
 ### Do I need my phone in the car?
 
@@ -32,7 +32,7 @@ No. The watch connects straight to the RaceBox and records by itself. Sessions g
 
 ### Can I use it with racing gloves?
 
-Yes, the watch app is designed for it. Recording starts when you open the app, the buttons are large, and stopping or marking the line needs a hold, so a brushed glove won't do it by accident. If the alarm goes off, touch anywhere on the screen to silence it. On watches that let apps use the side button, that works for starting, stopping and silencing too.
+Yes, the watch app is designed for it. Recording starts when you open the app, the buttons are large, and stopping needs a hold, so a brushed glove won't do it by accident. If the alarm goes off, touch anywhere on the screen to silence it. On watches that let apps use the side button, that works for starting, stopping and silencing too.
 
 ### Can I use Kerbside without a smartwatch?
 
@@ -40,7 +40,7 @@ Yes. The Android phone app can record the RaceBox directly and show the live das
 
 ### Which GPS loggers does Kerbside work with?
 
-RaceBox Mini and RaceBox Mini S. Other Bluetooth GPS loggers are not supported, and Kerbside does not use the watch's or phone's own GPS for lap timing.
+RaceBox Mini and RaceBox Mini S. Home-made ESP32 loggers are an early test. Other Bluetooth GPS loggers are not supported, and Kerbside does not use the watch's or phone's own GPS for lap timing.
 
 ### Which watches and phones are supported?
 
@@ -56,7 +56,7 @@ The watch vibrates and shows NOT RECORDING within a few seconds, and keeps tryin
 
 ### How does Kerbside know where the start/finish line is?
 
-Use a saved or built-in track, hold MARK S/F as you cross the line, or let Kerbside pick a line automatically. You can also draw start/finish and sector lines in the phone's track editor, including for point-to-point runs.
+Use a saved or built-in track, find one near you, or just drive: Kerbside picks a line by itself, and you can put it in the right place on the map afterwards. You can also draw start/finish and sector lines before you go, including for point-to-point runs.
 
 ### Where do the driving tips come from?
 
@@ -64,7 +64,11 @@ From your own laps. Kerbside finds the corners where you lost time and shows the
 
 ### Can Kerbside suggest a better racing line?
 
-Yes, as a beta. Kerbside compares the lines you drove in one session and shows where one of them was faster, for example a wider entry. It needs three clean laps and works offline on your phone. It only knows your own laps, not the track's edges, so it never draws an ideal line. Try a hint only when there is room and the track is clear.
+Yes, as a beta. Kerbside shows where one of your own lines was faster, and can work out a line you haven't driven yet, only on road you already used. Save the ones you like and look for them next time. It needs three clean laps and works offline on your phone. It doesn't know the track's edges, kerbs or bumps, so try a line only when there is room and the track is clear.
+
+### What if I went off track or cut a corner?
+
+Hold the lap and pick the turn. That lap no longer counts as your best, your ideal or the lap you race against. If a lap looks like a cut, Kerbside asks you. You can undo it any time.
 
 ### Is Kerbside free?
 

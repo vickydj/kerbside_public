@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://kerbside.vigneshnarendran.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <video:video>
       <video:thumbnail_loc>https://kerbside.vigneshnarendran.com/assets/kerbside-explainer-poster.jpg</video:thumbnail_loc>
       <video:title>Kerbside Race Timer: lap timing with a RaceBox Mini, a watch and a phone</video:title>
@@ -22,10 +22,10 @@
   </url>
   <url>
     <loc>https://kerbside.vigneshnarendran.com/guides/racebox-mini-vbo-racechrono.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://kerbside.vigneshnarendran.com/guides/start-finish-line-and-sectors.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>
